@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class Patient : MonoBehaviour
@@ -17,7 +18,7 @@ public class Patient : MonoBehaviour
 
     void OnEnable()
     {
-        teensy.OnFlexChanged += Teensy_OnFlexChanged;
+        teensy.OnIMUChanged += Teensy_OnIMUChanged;
 
         nextPosition = marker.position;
     }
@@ -36,7 +37,7 @@ public class Patient : MonoBehaviour
         }
     }
 
-    private void Teensy_OnFlexChanged(object _sender, Teensy.OnFlexChangedEventArgs _event)
+    private void Teensy_OnIMUChanged(object _sender, Teensy.OnIMUChangedEventArgs _event)
     {
         float y = _event.Value * movement.WindowHeight - movement.WindowHeight * 0.5f;
         nextPosition = new(marker.position.x, y, 0);
@@ -44,7 +45,7 @@ public class Patient : MonoBehaviour
 
     void OnDisable()
     {
-        teensy.OnFlexChanged -= Teensy_OnFlexChanged;
+        teensy.OnIMUChanged -= Teensy_OnIMUChanged;
     }
 
     void OnDrawGizmos()

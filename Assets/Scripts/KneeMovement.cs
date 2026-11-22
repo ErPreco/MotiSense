@@ -28,12 +28,12 @@ public class KneeMovement : MonoBehaviour
     [SerializeField]
     private AuditoryMovementOutput auditoryMovementOutput;
 
-    void Start()
+    public void StartMovement()
     {
-        StartCoroutine(StartMovement());
+        StartCoroutine(StartMovementCO());
     }
 
-    private IEnumerator StartMovement()
+    private IEnumerator StartMovementCO()
     {
         List<MovementOutput> outputs = new();
         if (playVisual) outputs.Add(visualMovementOutput);

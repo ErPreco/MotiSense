@@ -10,8 +10,8 @@ public partial class Teensy : MonoBehaviour
     [AutoStaticsCleanup]
     public static int ANALOG_WRITE_RES { get; private set; }
 
-    public event EventHandler<OnFlexChangedEventArgs> OnFlexChanged;
-    public class OnFlexChangedEventArgs : EventArgs
+    public event EventHandler<OnIMUChangedEventArgs> OnIMUChanged;
+    public class OnIMUChangedEventArgs : EventArgs
     {
         public float Value;
     }
@@ -90,16 +90,15 @@ public partial class Teensy : MonoBehaviour
                         return;
                 }
                 break;
-            // Sensor
-            case "S":
+            // Knee
+            case "K":
                 switch (sub)
                 {
-                    // Flex sensor
-                    case "FLEX":
-                        FlexSensor flexSensor = new(value);
-                        OnFlexChanged?.Invoke(this, new OnFlexChangedEventArgs
+                    // Bending percentage
+                    case "PERC":
+                        OnIMUChanged?.Invoke(this, new OnIMUChangedEventArgs
                         {
-                            Value = flexSensor.Deserialize()
+                            Value = value
                         });
                         break;
                     default:

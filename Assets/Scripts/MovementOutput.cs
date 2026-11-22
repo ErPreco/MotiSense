@@ -26,7 +26,11 @@ public abstract class MovementOutput
         PatientMarkerX = _patient.MarkerPosition.x;
         float screenRatio = (float)Screen.width / Screen.height;
         float screenHalfWidth = Camera.main.orthographicSize * screenRatio;
-        OffScreenX = (Mathf.Floor((screenHalfWidth - PatientMarkerX) / Movement.Speed) + 2) * Movement.Speed + PatientMarkerX;
+        OffScreenX = (Mathf.Floor(Mathf.Max(screenHalfWidth - PatientMarkerX, screenHalfWidth) / Movement.Speed) + 2) * Movement.Speed;
+        if (Mathf.Sign(PatientMarkerX) < 0)
+        {
+            OffScreenX += PatientMarkerX;
+        }
 
         OnStart();
     }

@@ -12,11 +12,21 @@
 
         - `AWR` : analog write resolution
     
-    - `S` : sensor
+    - `K` : knee
 
-        - `FLEX` : bend index of flex sensor between 0 (flat) and 1 (90° bent)
+        - `PERC` : percentage of the bending, from 0 (bent) to 1 (extended)
+    
+    - `E` : error
+
+        - ``
     
     Teensy topics and sub-topics
+
+    - `S` : sensor
+
+        - `IMUBC` : IMU bending calibration
+    
+        - `IMUEC` : IMU extension calibration
 
     - `H` : haptic
 

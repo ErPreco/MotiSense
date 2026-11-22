@@ -7,6 +7,10 @@ public class HapticMovementOutput : MovementOutput
 
     [SerializeField]
     private Teensy teensy;
+    [SerializeField, Range(0, 1)]
+    private float minFrequency = 0.2f;
+    [SerializeField, Range(0, 1)]
+    private float maxFrequency = 0.8f;
 
     private float playTime;
 
@@ -17,7 +21,12 @@ public class HapticMovementOutput : MovementOutput
 
     protected override void OnTick(float _, float _value)
     {
-        ERMActuator ERMActuator = new(_value, Movement.WindowHeight);
+        float min = Movement.WindowHeight * minFrequency;
+        float max = Movement.WindowHeight * maxFrequency;
+        _value *= (max - min) / Movement.WindowHeight;
+        _value /= max - min;
+
+        ERMActuator ERMActuator = new(_value, minFrequency, maxFrequency);
         teensy.Send(ERMActuator);
     }
 }
