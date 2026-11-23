@@ -16,7 +16,7 @@ public class VisualMovementOutput : MovementOutput
 
     protected override void OnBegin()
     {
-        visualOutputCountdownUI.StartCountdown(10);
+        visualOutputCountdownUI.StartCountdown(StartBips);
     }
 
     protected override void OnUpdate()
@@ -28,7 +28,7 @@ public class VisualMovementOutput : MovementOutput
             balloonTransform.position = ballonPosition;
         }
 
-        float despawnLimit = -OffScreenX;
+        float despawnLimit = -MovementOffsetX;
         while (ballonsTransformQueue.Count > 0 && ballonsTransformQueue.Peek().position.x <= despawnLimit)
         {
             Object.Destroy(ballonsTransformQueue.Dequeue().gameObject);
@@ -37,7 +37,7 @@ public class VisualMovementOutput : MovementOutput
 
     protected override void OnTick(float _, float _value)
     {
-        Vector3 spawnPosition = new(OffScreenX, _value, 0);
+        Vector3 spawnPosition = new(MovementOffsetX, _value, 0);
         Balloon balloon = Object.Instantiate(balloonPrefab, spawnPosition, Quaternion.identity);
 
         ballonsTransformQueue.Enqueue(balloon.transform);

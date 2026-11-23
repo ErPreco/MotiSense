@@ -3,7 +3,7 @@ using UnityEngine;
 [System.Serializable]
 public class AuditoryMovementOutput : MovementOutput
 {
-    protected override float StartDelay => playTime;
+    protected override float StartDelay => startDelay;
 
     [SerializeField]
     private PDToggleMetroData toggleMetroData;
@@ -16,11 +16,11 @@ public class AuditoryMovementOutput : MovementOutput
     [SerializeField, Range(200, 800)]
     private uint maxFrequency = 500;
 
-    private float playTime;
+    private float startDelay;
 
     protected override void OnStart()
     {
-        playTime = (OffScreenX - PatientMarkerX) / Movement.Speed;
+        startDelay = StartBips;
         maxFrequency = (uint)Mathf.Max(minFrequency, maxFrequency);
 
         toggleMetroData.Send(true);

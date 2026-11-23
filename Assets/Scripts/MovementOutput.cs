@@ -5,32 +5,25 @@ public abstract class MovementOutput
 {
     public bool IsFinished { get; private set; }
     protected VerticalMovementSO Movement { get; private set; }
-    protected float OffScreenX { get; private set; }
     protected float PatientMarkerX { get; private set; }
+    protected float MovementOffsetX { get; private set; }
     protected virtual float StartDelay => 0;
     protected virtual bool ZeroCentered => false;
     /// <summary>True while the output still has something to do after the movement ended.</summary>
     protected virtual bool HasPendingWork => false;
+    protected readonly int StartBips = 8;
 
     [SerializeField, Tooltip("Ticks per second, 0 means every frame.")]
     private uint tickRate;
 
-    private float nextTick;
     private bool hasBegun;
+    private int ticksCount;
 
     public void Start(VerticalMovementSO _movement, Patient _patient)
     {
         Movement = _movement;
-
-        // TODO: make it constant wrt bips (e.g. 4), independent from the screen size (ultrawide => 15 bips)
         PatientMarkerX = _patient.MarkerPosition.x;
-        float screenRatio = (float)Screen.width / Screen.height;
-        float screenHalfWidth = Camera.main.orthographicSize * screenRatio;
-        OffScreenX = (Mathf.Floor(Mathf.Max(screenHalfWidth - PatientMarkerX, screenHalfWidth) / Movement.Speed) + 2) * Movement.Speed;
-        if (Mathf.Sign(PatientMarkerX) < 0)
-        {
-            OffScreenX += PatientMarkerX;
-        }
+        MovementOffsetX = PatientMarkerX + Movement.Speed * StartBips;
 
         OnStart();
     }
@@ -44,19 +37,29 @@ public abstract class MovementOutput
         if (!hasBegun && localTime >= 0f)
         {
             hasBegun = true;
+            ticksCount = 0;
             OnBegin();
         }
 
-        bool isPlaying = localTime >= 0f && localTime <= Movement.TotalDuration;
-
-        if (isPlaying && (tickRate == 0 || localTime >= nextTick))
+        if (localTime >= 0f && localTime <= Movement.TotalDuration)
         {
-            if (tickRate != 0)
+            if (tickRate == 0)
             {
-                nextTick = localTime + 1f / tickRate;
+                OnTick(localTime, Movement.Evaluate(localTime, ZeroCentered));
             }
+            else
+            {
+                float interval = 1f / tickRate;
+                float end = Movement.TotalDuration + 1e-4f;
 
-            OnTick(localTime, Movement.Evaluate(localTime, ZeroCentered));
+                while (ticksCount * interval <= localTime && ticksCount * interval <= end)
+                {
+                    // Compute the evaluation on an exact tick, not the given time
+                    float t = ticksCount * interval;
+                    OnTick(t, Movement.Evaluate(t, ZeroCentered));
+                    ticksCount++;
+                }
+            }
         }
 
         if (!IsFinished && localTime > Movement.TotalDuration && !HasPendingWork)
