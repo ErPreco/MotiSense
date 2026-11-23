@@ -33,3 +33,11 @@
         - `ERM` : intensity value of analog write for ERM actuator
 
 - `v` : value
+
+# Unity-PureData Protocol
+
+- Toggle metro  (bool)  : turn on/off the metronome before the actual movement start
+
+- Toggle audio  (bool)  : turn on/off the audio for the actual movement
+
+- Frequency     (int)   : set the frequency of the audio according to the movement

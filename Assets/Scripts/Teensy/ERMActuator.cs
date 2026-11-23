@@ -3,22 +3,22 @@ using UnityEngine;
 public class ERMActuator : BaseSerializer
 {
     private readonly float value;
-    private readonly float minFrequency;
-    private readonly float maxFrequency;
+    private readonly float minActuatrPower;
+    private readonly float maxActuatorPower;
     private readonly int actuatorMaxValue;
 
-    public ERMActuator(float _value, float _minFrequency, float _maxFrequency)
+    public ERMActuator(float _value, float _minPower, float _maxPower)
     {
         value = _value;
         actuatorMaxValue = (int)Mathf.Pow(2, Teensy.ANALOG_WRITE_RES) - 1;
-        minFrequency = actuatorMaxValue * _minFrequency;
-        maxFrequency = actuatorMaxValue * _maxFrequency;
+        minActuatrPower = actuatorMaxValue * _minPower;
+        maxActuatorPower = actuatorMaxValue * _maxPower;
     }
 
     public override string Serialize()
     {
         string code = GetMessageCode("H", "ERM");
-        int actuatorValue = Mathf.RoundToInt(minFrequency + value * (maxFrequency - minFrequency));
+        int actuatorValue = Mathf.RoundToInt(minActuatrPower + value * (maxActuatorPower - minActuatrPower));
         return code + actuatorValue;
     }
 }
