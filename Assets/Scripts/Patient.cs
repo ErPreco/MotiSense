@@ -40,6 +40,11 @@ public class Patient : MonoBehaviour
     private void Teensy_OnIMUChanged(object _sender, Teensy.OnIMUChangedEventArgs _event)
     {
         float y = _event.Value * movement.WindowHeight - movement.WindowHeight * 0.5f;
+        float hopThreshold = 0.5f;
+
+        // Ignore too large values due to IMU noise
+        if (Mathf.Abs(nextPosition.y - y) >= hopThreshold) return;
+
         nextPosition = new(marker.position.x, y, 0);
     }
 

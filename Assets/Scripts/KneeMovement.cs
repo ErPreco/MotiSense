@@ -10,6 +10,8 @@ public class KneeMovement : MonoBehaviour
     [SerializeField]
     private Patient patient;
     [SerializeField]
+    private ReviewUI reviewUI;
+    [SerializeField]
     private VisualMovementOutput visualMovementOutput;
     [SerializeField]
     private HapticMovementOutput hapticMovementOutput;
@@ -45,5 +47,7 @@ public class KneeMovement : MonoBehaviour
             t += Time.deltaTime;
             yield return null;
         }
+
+        reviewUI.StartReview();
     }
 }

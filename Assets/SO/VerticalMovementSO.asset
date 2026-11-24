@@ -15,5 +15,5 @@ MonoBehaviour:
   upDownDuration: 4
   holdingDuration: 2
   screenHeightAmplitudeRatio: 0.5
-  reps: 3
+  reps: 1
   speed: 1.5

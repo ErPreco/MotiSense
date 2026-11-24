@@ -24,6 +24,9 @@ public abstract class MovementOutput
         Movement = _movement;
         PatientMarkerX = _patient.MarkerPosition.x;
         MovementOffsetX = PatientMarkerX + Movement.Speed * StartBips;
+        IsFinished = false;
+        hasBegun = false;
+        ticksCount = 0;
 
         OnStart();
     }

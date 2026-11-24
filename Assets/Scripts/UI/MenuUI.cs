@@ -38,7 +38,12 @@ public class MenuUI : MonoBehaviour
 
     void Start()
     {
-        panel.SetActive(true);
+        Show();
+    }
+
+    public void Open()
+    {
+        Show();
     }
 
     private void CalibrateBentKnee()
@@ -56,7 +61,16 @@ public class MenuUI : MonoBehaviour
     private void StartTraining()
     {
         kneeMovement.StartMovement(playVisual, playHaptic, playAudio);
+        Hide();
+    }
 
+    private void Show()
+    {
+        panel.SetActive(true);
+    }
+
+    private void Hide()
+    {
         panel.SetActive(false);
     }
 
