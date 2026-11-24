@@ -9,36 +9,24 @@ public class KneeMovement : MonoBehaviour
     private VerticalMovementSO movement;
     [SerializeField]
     private Patient patient;
-
-    [Header("Visual Output")]
-    [SerializeField]
-    private bool playVisual;
     [SerializeField]
     private VisualMovementOutput visualMovementOutput;
-
-    [Header("Haptic Output")]
-    [SerializeField]
-    private bool playHaptic;
     [SerializeField]
     private HapticMovementOutput hapticMovementOutput;
-
-    [Header("Auditory Output")]
-    [SerializeField]
-    private bool playAudio;
     [SerializeField]
     private AuditoryMovementOutput auditoryMovementOutput;
 
-    public void StartMovement()
+    public void StartMovement(bool _playVisual, bool _playHaptic, bool _playAudio)
     {
-        StartCoroutine(StartMovementCO());
+        StartCoroutine(StartMovementCO(_playVisual, _playHaptic, _playAudio));
     }
 
-    private IEnumerator StartMovementCO()
+    private IEnumerator StartMovementCO(bool _playVisual, bool _playHaptic, bool _playAudio)
     {
         List<MovementOutput> outputs = new();
-        if (playVisual) outputs.Add(visualMovementOutput);
-        if (playHaptic) outputs.Add(hapticMovementOutput);
-        if (playAudio) outputs.Add(auditoryMovementOutput);
+        if (_playVisual) outputs.Add(visualMovementOutput);
+        if (_playHaptic) outputs.Add(hapticMovementOutput);
+        if (_playAudio) outputs.Add(auditoryMovementOutput);
 
         foreach (MovementOutput output in outputs)
         {

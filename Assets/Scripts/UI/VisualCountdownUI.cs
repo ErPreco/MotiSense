@@ -2,20 +2,20 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 
-[RequireComponent(typeof(Animator))]
-public class VisualOutputCountdownUI : MonoBehaviour
+public class VisualCountdownUI : MonoBehaviour
 {
     private const string COUNTDOWN_TRIGGER = "numberPopup";
 
     [SerializeField]
-    private TMP_Text countdownText;
-
+    private GameObject panel;
+    [SerializeField]
     private Animator animator;
+    [SerializeField]
+    private TMP_Text countdownText;
 
     void Start()
     {
-        animator = GetComponent<Animator>();
-        countdownText.enabled = false;
+        panel.SetActive(false);
     }
 
     public void StartCountdown(int _counts)
@@ -25,7 +25,7 @@ public class VisualOutputCountdownUI : MonoBehaviour
 
     private IEnumerator CountdownCO(int _counts)
     {
-        countdownText.enabled = true;
+        panel.SetActive(true);
         WaitForSeconds waitForSeconds1 = new(1);
 
         for (int i = _counts; i > 0; i--)
@@ -36,6 +36,6 @@ public class VisualOutputCountdownUI : MonoBehaviour
             yield return waitForSeconds1;
         }
 
-        countdownText.enabled = false;
+        panel.SetActive(false);
     }
 }

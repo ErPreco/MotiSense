@@ -1,24 +1,44 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class CalibrationUI : MonoBehaviour
+public class MenuUI : MonoBehaviour
 {
     [SerializeField]
     private Teensy teensy;
     [SerializeField]
     private KneeMovement kneeMovement;
     [SerializeField]
+    private GameObject panel;
+    [SerializeField]
     private Button bendingCalibrationButton;
     [SerializeField]
     private Button extensionCalibrationButton;
     [SerializeField]
+    private Toggle visualToggle;
+    [SerializeField]
+    private Toggle hapticToggle;
+    [SerializeField]
+    private Toggle audioToggle;
+    [SerializeField]
     private Button startButton;
+
+    private bool playVisual;
+    private bool playHaptic;
+    private bool playAudio;
 
     void OnEnable()
     {
         bendingCalibrationButton.onClick.AddListener(CalibrateBentKnee);
         extensionCalibrationButton.onClick.AddListener(CalibrateExtendedKnee);
+        visualToggle.onValueChanged.AddListener(_v => playVisual = _v);
+        hapticToggle.onValueChanged.AddListener(_v => playHaptic = _v);
+        audioToggle.onValueChanged.AddListener(_v => playAudio = _v);
         startButton.onClick.AddListener(StartTraining);
+    }
+
+    void Start()
+    {
+        panel.SetActive(true);
     }
 
     private void CalibrateBentKnee()
@@ -35,9 +55,9 @@ public class CalibrationUI : MonoBehaviour
 
     private void StartTraining()
     {
-        kneeMovement.StartMovement();
+        kneeMovement.StartMovement(playVisual, playHaptic, playAudio);
 
-        gameObject.SetActive(false);
+        panel.SetActive(false);
     }
 
     void OnDisable()

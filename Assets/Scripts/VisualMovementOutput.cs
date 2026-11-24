@@ -10,13 +10,13 @@ public class VisualMovementOutput : MovementOutput
     [SerializeField]
     private Balloon balloonPrefab;
     [SerializeField]
-    private VisualOutputCountdownUI visualOutputCountdownUI;
+    private VisualCountdownUI visualCountdownUI;
 
     private readonly Queue<Transform> ballonsTransformQueue = new();
 
     protected override void OnBegin()
     {
-        visualOutputCountdownUI.StartCountdown(StartBips);
+        visualCountdownUI.StartCountdown(StartBips);
     }
 
     protected override void OnUpdate()
