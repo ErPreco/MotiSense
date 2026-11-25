@@ -25,6 +25,8 @@ public class KneeMovement : MonoBehaviour
 
     private IEnumerator StartMovementCO(bool _playVisual, bool _playHaptic, bool _playAudio)
     {
+        patient.StartMovement();
+
         List<MovementOutput> outputs = new();
         if (_playVisual) outputs.Add(visualMovementOutput);
         if (_playHaptic) outputs.Add(hapticMovementOutput);
@@ -47,6 +49,8 @@ public class KneeMovement : MonoBehaviour
             t += Time.deltaTime;
             yield return null;
         }
+
+        patient.StopMovement();
 
         reviewUI.StartReview();
     }

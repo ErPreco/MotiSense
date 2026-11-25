@@ -16,7 +16,7 @@ public class VisualMovementOutput : MovementOutput
 
     protected override void OnBegin()
     {
-        visualCountdownUI.StartCountdown(StartBips);
+        visualCountdownUI.StartCountdown(START_DELAY);
     }
 
     protected override void OnUpdate()

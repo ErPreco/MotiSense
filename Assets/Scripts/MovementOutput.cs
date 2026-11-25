@@ -3,15 +3,15 @@ using UnityEngine;
 [System.Serializable]
 public abstract class MovementOutput
 {
+    public const int START_DELAY = 8;
     public bool IsFinished { get; private set; }
     protected VerticalMovementSO Movement { get; private set; }
     protected float PatientMarkerX { get; private set; }
     protected float MovementOffsetX { get; private set; }
-    protected virtual float StartDelay => 0;
+    protected virtual bool IsStartDelayed => false;
     protected virtual bool ZeroCentered => false;
     /// <summary>True while the output still has something to do after the movement ended.</summary>
     protected virtual bool HasPendingWork => false;
-    protected readonly int StartBips = 8;
 
     [SerializeField, Tooltip("Ticks per second, 0 means every frame.")]
     private uint tickRate;
@@ -23,7 +23,7 @@ public abstract class MovementOutput
     {
         Movement = _movement;
         PatientMarkerX = _patient.MarkerPosition.x;
-        MovementOffsetX = PatientMarkerX + Movement.Speed * StartBips;
+        MovementOffsetX = PatientMarkerX + Movement.Speed * START_DELAY;
         IsFinished = false;
         hasBegun = false;
         ticksCount = 0;
@@ -35,12 +35,11 @@ public abstract class MovementOutput
     {
         OnUpdate();
 
-        float localTime = _time - StartDelay;
+        float localTime = _time - (IsStartDelayed ? START_DELAY : 0);
 
         if (!hasBegun && localTime >= 0f)
         {
             hasBegun = true;
-            ticksCount = 0;
             OnBegin();
         }
 

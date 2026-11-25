@@ -114,6 +114,7 @@ public partial class Teensy : MonoBehaviour
     {
         if (port != null && port.IsOpen)
         {
+            port.WriteLine("TE,O:");
             port.Close();
         }
     }

@@ -1,3 +1,5 @@
+using System.Linq;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -6,7 +8,11 @@ public class ReviewUI : MonoBehaviour
     [SerializeField]
     private MenuUI menuUI;
     [SerializeField]
+    private Patient patient;
+    [SerializeField]
     private GameObject panel;
+    [SerializeField]
+    private TMP_Text errorText;
     [SerializeField]
     private Button menuButton;
 
@@ -22,6 +28,9 @@ public class ReviewUI : MonoBehaviour
 
     public void StartReview()
     {
+        float error = patient.Errors.Average();
+        errorText.text = string.Format("{0:0.00}", error);
+
         Show();
     }
 

@@ -3,7 +3,7 @@ using UnityEngine;
 [System.Serializable]
 public class HapticMovementOutput : MovementOutput
 {
-    protected override float StartDelay => startDelay;
+    protected override bool IsStartDelayed => true;
 
     [SerializeField]
     private Teensy teensy;
@@ -12,7 +12,6 @@ public class HapticMovementOutput : MovementOutput
     [SerializeField, Range(0, 1)]
     private float maxPower = 0.8f;
 
-    private float startDelay;
     private bool isBegan;
     private float metroTime;
     private ERMActuator zeroERMActuator;
@@ -20,9 +19,9 @@ public class HapticMovementOutput : MovementOutput
 
     protected override void OnStart()
     {
-        startDelay = StartBips;
         zeroERMActuator = new(0, 0, 1);
         pulseERMActuator = new(maxPower, 0, 1);
+        isBegan = false;
     }
 
     protected override void OnBegin()
