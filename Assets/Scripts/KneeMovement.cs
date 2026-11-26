@@ -52,6 +52,6 @@ public class KneeMovement : MonoBehaviour
 
         patient.StopMovement();
 
-        reviewUI.StartReview();
+        reviewUI.StartReview(patient);
     }
 }

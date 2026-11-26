@@ -1,12 +1,15 @@
 using System;
 using System.Collections;
 using System.Collections.ObjectModel;
+using System.Linq;
 using UnityEngine;
 
 public class Patient : MonoBehaviour
 {
     public Vector3 MarkerPosition => marker.position;
+    public ReadOnlyCollection<float> Track => Array.AsReadOnly(trackArray);
     public ReadOnlyCollection<float> Errors => Array.AsReadOnly(errorArray);
+    public float SignedErrorPerc => errorArray.Average() / movement.WindowHeight * 0.5f;
 
     [SerializeField]
     private Teensy teensy;
@@ -20,8 +23,9 @@ public class Patient : MonoBehaviour
     private bool isMoving;
     private bool isTracking;
     private Vector3 nextPosition;
+    private float[] trackArray;
     private float[] errorArray;
-    private int errorSampleIdx;
+    private int trackSampleIdx;
     private float time;
 
     void OnEnable()
@@ -33,8 +37,9 @@ public class Patient : MonoBehaviour
 
     void Start()
     {
-        int errorSamples = Mathf.CeilToInt(movement.TotalDuration / Time.fixedDeltaTime);
-        errorArray = new float[errorSamples];
+        int samplesCount = Mathf.FloorToInt(movement.TotalDuration / Time.fixedDeltaTime);
+        trackArray = new float[samplesCount];
+        errorArray = new float[samplesCount];
     }
 
     void Update()
@@ -52,13 +57,15 @@ public class Patient : MonoBehaviour
             balloon.Pop();
         }
 
-        if (isTracking && errorSampleIdx < errorArray.Length)
+        if (isTracking && trackSampleIdx < errorArray.Length)
         {
+            trackArray[trackSampleIdx] = marker.position.y + movement.WindowHeight * 0.5f;
+
             float error = marker.position.y - movement.Evaluate(time, true);
-            errorArray[errorSampleIdx] = error;
+            errorArray[trackSampleIdx] = error;
 
             time += Time.fixedDeltaTime;
-            errorSampleIdx++;
+            trackSampleIdx++;
         }
     }
 
@@ -71,7 +78,6 @@ public class Patient : MonoBehaviour
     public void StopMovement()
     {
         isMoving = false;
-        isTracking = false;
     }
 
     private void Teensy_OnIMUChanged(object _sender, Teensy.OnIMUChangedEventArgs _event)
@@ -89,20 +95,13 @@ public class Patient : MonoBehaviour
     {
         yield return new WaitForSeconds(MovementOutput.START_DELAY);
 
-        errorSampleIdx = 0;
+        trackSampleIdx = 0;
         time = 0;
         isTracking = true;
 
-        // float t = 0;
+        yield return new WaitForSeconds(movement.TotalDuration);
 
-        // while (isMoving)
-        // {
-        //     float error = marker.position.y - movement.Evaluate(t);
-
-        //     t += Time.deltaTime;
-
-        //     yield return null;
-        // }
+        isTracking = false;
     }
 
     void OnDisable()

@@ -43,7 +43,7 @@ public abstract class MovementOutput
             OnBegin();
         }
 
-        if (localTime >= 0f && localTime <= Movement.TotalDuration)
+        if (localTime >= 0f && localTime <= Movement.TotalDuration + 0.1f)
         {
             if (tickRate == 0)
             {

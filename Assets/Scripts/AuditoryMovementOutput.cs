@@ -11,10 +11,14 @@ public class AuditoryMovementOutput : MovementOutput
     private PDToggleAudioData toggleAudioData;
     [SerializeField]
     private PDFrequencyData frequencyData;
+    [SerializeField]
+    private PDAmplitudeData amplitudeData;
     [SerializeField, Range(0, 300)]
     private uint minFrequency = 150;
     [SerializeField, Range(200, 800)]
     private uint maxFrequency = 500;
+    [SerializeField, Range(0, 100)]
+    private int amp;
 
     protected override void OnStart()
     {
@@ -33,7 +37,8 @@ public class AuditoryMovementOutput : MovementOutput
     {
         uint frequencyDelta = maxFrequency - minFrequency;
         int frequency = (int)(minFrequency + _value / Movement.WindowHeight * frequencyDelta);
-        frequencyData.Send(frequency);
+        // frequencyData.Send(frequency);
+        amplitudeData.Send(amp);
     }
 
     protected override void OnFinish()

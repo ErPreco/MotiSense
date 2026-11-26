@@ -8,11 +8,11 @@ public class ReviewUI : MonoBehaviour
     [SerializeField]
     private MenuUI menuUI;
     [SerializeField]
-    private Patient patient;
-    [SerializeField]
     private GameObject panel;
     [SerializeField]
     private TMP_Text errorText;
+    [SerializeField]
+    private TrendGraphUI trendGraphUI;
     [SerializeField]
     private Button menuButton;
 
@@ -26,10 +26,11 @@ public class ReviewUI : MonoBehaviour
         Hide();
     }
 
-    public void StartReview()
+    public void StartReview(Patient _patient)
     {
-        float error = patient.Errors.Average();
-        errorText.text = string.Format("{0:0.00}", error);
+        errorText.text = string.Format("{0:0.00}", _patient.SignedErrorPerc);
+
+        trendGraphUI.DrawGraph(_patient.Track);
 
         Show();
     }
