@@ -9,21 +9,27 @@ public class DMPatient : MonoBehaviour
     {
         public int TargetIndex;
     }
-    public ReadOnlyCollection<int> TargetAngles => Array.AsReadOnly(targetAngles);
+    public ReadOnlyCollection<int> TargetAngles => Array.AsReadOnly(targetAngles ?? InitializeTargetsArray());
 
     [SerializeField]
     private Teensy teensy;
     [SerializeField]
     private Transform shankPivot;
-    [SerializeField]
-    private int[] targetAngles;
+    [SerializeField, Range(0, 90)]
+    private int maxAngle = 90;
+    [SerializeField, Range(0, 10)]
+    private int intermediateTargetsCount;
 
+    private int[] targetAngles;
+    private int targetReachedCount = 1;     // Skips the first target position since the knee starts relaxed
     private bool isAscending = true;
     private float prevIMUValue;
-    private int targetReachedCount = 1;     // Skips the first target position since the knee starts relaxed
 
-    [Range(0, 1)]
-    public float v;
+    // TODO: ONLY FOR TEST
+    [SerializeField]
+    private bool test;
+    [SerializeField, Range(0, 1)]
+    private float v;
 
     void OnEnable()
     {
@@ -32,6 +38,8 @@ public class DMPatient : MonoBehaviour
 
     void Update()
     {
+        if (!test) return;
+
         float angle = v * 90;
         shankPivot.rotation = Quaternion.Euler(0, 0, angle);
 
@@ -94,7 +102,10 @@ public class DMPatient : MonoBehaviour
         {
             if (angle >= targetAngles[targetReachedCount])
             {
-                print("GG");
+                OnTargetReached?.Invoke(this, new OnTargetReachedEventArgs
+                {
+                    TargetIndex = targetReachedCount
+                });
 
                 if (targetReachedCount < targetAngles.Length - 1)
                 {
@@ -112,7 +123,10 @@ public class DMPatient : MonoBehaviour
         {
             if (angle <= targetAngles[targetReachedCount])
             {
-                print("OK");
+                OnTargetReached?.Invoke(this, new OnTargetReachedEventArgs
+                {
+                    TargetIndex = targetReachedCount
+                });
 
                 if (targetReachedCount > 0)
                 {
@@ -126,6 +140,19 @@ public class DMPatient : MonoBehaviour
                 }
             }
         }
+    }
+
+    private int[] InitializeTargetsArray()
+    {
+        // The total amount of targets includes also the 0 and maxAngle angles,
+        // so +2, but to calculate the step one extreme must be ignored, so -1
+        int stepAngle = maxAngle / (intermediateTargetsCount + 1);
+        targetAngles = new int[intermediateTargetsCount];
+        for (int i = 0; i < intermediateTargetsCount; i++)
+        {
+            targetAngles[i] = i * stepAngle;
+        }
+        return targetAngles;
     }
 
     void OnDisable()
