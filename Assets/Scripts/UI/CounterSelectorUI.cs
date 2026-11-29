@@ -5,7 +5,7 @@ using UnityEngine.UI;
 [System.Serializable]
 public abstract class CounterSelectorUI : MonoBehaviour
 {
-    public int Value => int.Parse(text.text);
+    public int Value { get { return int.Parse(text.text); } private set { text.text = value.ToString(); } }
     protected virtual int Min => 0;
     protected virtual int Max => 0;
     protected virtual int Step => 0;
@@ -23,6 +23,11 @@ public abstract class CounterSelectorUI : MonoBehaviour
         minusButton.onClick.AddListener(DecrementAngle);
     }
 
+    void Start()
+    {
+        Value = Mathf.Clamp(Value, Min, Max);
+    }
+
     private void IncrementAngle()
     {
         int angle = int.Parse(text.text);
@@ -31,7 +36,7 @@ public abstract class CounterSelectorUI : MonoBehaviour
             angle += Step;
         }
 
-        text.text = angle.ToString();
+        Value = angle;
     }
 
     private void DecrementAngle()
@@ -42,7 +47,7 @@ public abstract class CounterSelectorUI : MonoBehaviour
             angle -= Step;
         }
 
-        text.text = angle.ToString();
+        Value = angle;
     }
 
     void OnDisable()

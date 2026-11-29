@@ -1,8 +1,22 @@
+using System;
+using PathFollowTraining;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class PathFollowTrainingUI : ActivablePanelUI
 {
+    public event EventHandler<OnPathFollowTrainingStartedEventArgs> OnPathFollowTrainingStarted;
+    public class OnPathFollowTrainingStartedEventArgs : EventArgs
+    {
+        public PathFollowTrainingData Data;
+    }
+
+    [SerializeField]
+    private UpDownDurationSelectorUI upDownDurationSelectorUI;
+    [SerializeField]
+    private HoldingDurationSelectorUI holdingDurationSelectorUI;
+    [SerializeField]
+    private RepsSelectorUI repsSelectorUI;
     [SerializeField]
     private Button startButton;
 
@@ -14,6 +28,11 @@ public class PathFollowTrainingUI : ActivablePanelUI
     private void StartAssessment()
     {
         Hide();
+
+        OnPathFollowTrainingStarted?.Invoke(this, new OnPathFollowTrainingStartedEventArgs
+        {
+            Data = new(upDownDurationSelectorUI.Value, holdingDurationSelectorUI.Value, repsSelectorUI.Value)
+        });
     }
 
     void OnDisable()

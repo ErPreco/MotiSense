@@ -25,6 +25,7 @@ public class MenuUI : ActivablePanelUI
         pathFollowTrainingButton.onClick.AddListener(SelectPathFollowTraining);
 
         assessmentUI.OnAssessmentStarted += (_, _) => Hide();
+        pathFollowTrainingUI.OnPathFollowTrainingStarted += (_, _) => Hide();
     }
 
     private void SelectCalibration()
