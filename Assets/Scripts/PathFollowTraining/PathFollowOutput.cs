@@ -3,11 +3,11 @@ using UnityEngine;
 namespace PathFollowTraining
 {
     [System.Serializable]
-    public abstract class MovementOutput
+    public abstract class PathFollowOutput
     {
         public const int START_DELAY = 8;
         public bool IsFinished { get; private set; }
-        protected VerticalMovementSO Movement { get; private set; }
+        protected MovementData Movement { get; private set; }
         protected float PatientMarkerX { get; private set; }
         protected float MovementOffsetX { get; private set; }
         protected virtual bool IsStartDelayed => false;
@@ -21,7 +21,7 @@ namespace PathFollowTraining
         private bool hasBegun;
         private int ticksCount;
 
-        public void Start(VerticalMovementSO _movement, Patient _patient)
+        public void Start(MovementData _movement, Patient _patient)
         {
             Movement = _movement;
             PatientMarkerX = _patient.MarkerPosition.x;

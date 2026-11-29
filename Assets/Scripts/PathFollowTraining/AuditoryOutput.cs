@@ -3,7 +3,7 @@ using UnityEngine;
 namespace PathFollowTraining
 {
     [System.Serializable]
-    public class AuditoryMovementOutput : MovementOutput
+    public class AuditoryOutput : PathFollowOutput
     {
         protected override bool IsStartDelayed => true;
 

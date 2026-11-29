@@ -4,7 +4,7 @@ using UnityEngine;
 namespace PathFollowTraining
 {
     [System.Serializable]
-    public class VisualMovementOutput : MovementOutput
+    public class VisualOutput : PathFollowOutput
     {
         protected override bool ZeroCentered => true;
         protected override bool HasPendingWork => ballonsTransformQueue.Count > 0;
@@ -18,7 +18,7 @@ namespace PathFollowTraining
 
         protected override void OnBegin()
         {
-            visualCountdownUI.StartCountdown(START_DELAY);
+            // visualCountdownUI.StartCountdown(START_DELAY);
         }
 
         protected override void OnUpdate()

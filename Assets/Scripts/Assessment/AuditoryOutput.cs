@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Assessment
 {
-    public class AudioOutput : MonoBehaviour
+    public class AuditoryOutput : MonoBehaviour
     {
         [SerializeField]
         private Patient patient;

@@ -31,7 +31,15 @@ public class PathFollowTrainingUI : ActivablePanelUI
 
         OnPathFollowTrainingStarted?.Invoke(this, new OnPathFollowTrainingStartedEventArgs
         {
-            Data = new(upDownDurationSelectorUI.Value, holdingDurationSelectorUI.Value, repsSelectorUI.Value)
+            Data = new
+                (
+                    upDownDurationSelectorUI.Value,
+                    holdingDurationSelectorUI.Value,
+                    repsSelectorUI.Value,
+                    true,
+                    false,
+                    true
+                )
         });
     }
 

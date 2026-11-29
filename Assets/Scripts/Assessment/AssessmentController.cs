@@ -2,12 +2,10 @@ using UnityEngine;
 
 namespace Assessment
 {
-    public class AssessmentController : MonoBehaviour
+    public class AssessmentController : ActivableController
     {
         [SerializeField]
         private AssessmentUI assessmentUI;
-        [SerializeField]
-        private GameObject content;
         [SerializeField]
         private Patient patient;
         [SerializeField]
@@ -18,27 +16,12 @@ namespace Assessment
             assessmentUI.OnAssessmentStarted += AssessmentUI_OnAssessmentStarted;
         }
 
-        void Start()
-        {
-            Hide();
-        }
-
         private void AssessmentUI_OnAssessmentStarted(object _sender, AssessmentUI.OnAssessmentStartedEventArgs _event)
         {
+            Show();
+
             patient.Initialize(_event.Data);
             visualOutput.Initialize();
-
-            Show();
-        }
-
-        private void Show()
-        {
-            content.SetActive(true);
-        }
-
-        private void Hide()
-        {
-            content.SetActive(false);
         }
 
         void OnDisable()

@@ -1,12 +1,12 @@
 using UnityEngine;
 
 [System.Serializable]
-public abstract class ActivablePanelUI : MonoBehaviour
+public abstract class ActivableController : MonoBehaviour
 {
     protected virtual bool StartHide => true;
 
     [SerializeField]
-    private GameObject panel;
+    private GameObject content;
 
     void Start()
     {
@@ -14,15 +14,19 @@ public abstract class ActivablePanelUI : MonoBehaviour
         {
             Hide();
         }
+        else
+        {
+            Show();
+        }
     }
 
     public void Show()
     {
-        panel.SetActive(true);
+        content.SetActive(true);
     }
 
     public void Hide()
     {
-        panel.SetActive(false);
+        content.SetActive(false);
     }
 }

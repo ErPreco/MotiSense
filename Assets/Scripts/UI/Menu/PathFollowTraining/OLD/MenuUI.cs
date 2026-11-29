@@ -8,7 +8,7 @@ namespace PathFollowTraining
         [SerializeField]
         private Teensy teensy;
         [SerializeField]
-        private KneeMovement kneeMovement;
+        private PathFollowMovement kneeMovement;
         [SerializeField]
         private GameObject panel;
         [SerializeField]
@@ -62,7 +62,7 @@ namespace PathFollowTraining
 
         private void StartTraining()
         {
-            kneeMovement.StartMovement(playVisual, playHaptic, playAudio);
+            // kneeMovement.StartMovement(playVisual, playHaptic, playAudio);
             Hide();
         }
 

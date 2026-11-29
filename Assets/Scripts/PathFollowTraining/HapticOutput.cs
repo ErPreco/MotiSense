@@ -3,7 +3,7 @@ using UnityEngine;
 namespace PathFollowTraining
 {
     [System.Serializable]
-    public class HapticMovementOutput : MovementOutput
+    public class HapticOutput : PathFollowOutput
     {
         protected override bool IsStartDelayed => true;
 

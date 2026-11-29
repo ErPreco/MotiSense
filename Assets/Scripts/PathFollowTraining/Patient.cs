@@ -17,11 +17,10 @@ namespace PathFollowTraining
         private Teensy teensy;
         [SerializeField]
         private Transform marker;
-        [SerializeField]
-        private VerticalMovementSO movement;
         [SerializeField, Range(0.05f, 0.3f)]
         private float colliderRadius = 0.15f;
 
+        private MovementData movement;
         private bool isMoving;
         private bool isTracking;
         private Vector3 nextPosition;
@@ -39,9 +38,9 @@ namespace PathFollowTraining
 
         void Start()
         {
-            int samplesCount = Mathf.FloorToInt(movement.TotalDuration / Time.fixedDeltaTime);
-            trackArray = new float[samplesCount];
-            errorArray = new float[samplesCount];
+            // int samplesCount = Mathf.FloorToInt(movement.TotalDuration / Time.fixedDeltaTime);
+            // trackArray = new float[samplesCount];
+            // errorArray = new float[samplesCount];
         }
 
         void Update()
@@ -71,8 +70,14 @@ namespace PathFollowTraining
             }
         }
 
-        public void StartMovement()
+        public void StartMovement(MovementData _movement)
         {
+            movement = _movement;
+
+            int samplesCount = Mathf.FloorToInt(movement.TotalDuration / Time.fixedDeltaTime);
+            trackArray = new float[samplesCount];
+            errorArray = new float[samplesCount];
+
             isMoving = true;
             StartCoroutine(TrackMovementCO());
         }
@@ -95,7 +100,7 @@ namespace PathFollowTraining
 
         private IEnumerator TrackMovementCO()
         {
-            yield return new WaitForSeconds(MovementOutput.START_DELAY);
+            yield return new WaitForSeconds(PathFollowOutput.START_DELAY);
 
             trackSampleIdx = 0;
             time = 0;
