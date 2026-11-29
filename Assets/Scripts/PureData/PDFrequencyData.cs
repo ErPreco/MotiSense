@@ -1,1 +1,4 @@
-public class PDFrequencyData : PureDataInt { }
+namespace PathFollowTraining
+{
+    public class PDFrequencyData : PureDataInt { }
+}

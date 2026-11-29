@@ -4,114 +4,117 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using UnityEngine;
 
-public class Patient : MonoBehaviour
+namespace PathFollowTraining
 {
-    public Vector3 MarkerPosition => marker.position;
-    public ReadOnlyCollection<float> Track => Array.AsReadOnly(trackArray);
-    public ReadOnlyCollection<float> Errors => Array.AsReadOnly(errorArray);
-    public float SignedErrorPerc => errorArray.Average() / movement.WindowHeight * 0.5f;
-
-    [SerializeField]
-    private Teensy teensy;
-    [SerializeField]
-    private Transform marker;
-    [SerializeField]
-    private VerticalMovementSO movement;
-    [SerializeField, Range(0.05f, 0.3f)]
-    private float colliderRadius = 0.15f;
-
-    private bool isMoving;
-    private bool isTracking;
-    private Vector3 nextPosition;
-    private float[] trackArray;
-    private float[] errorArray;
-    private int trackSampleIdx;
-    private float time;
-
-    void OnEnable()
+    public class Patient : MonoBehaviour
     {
-        teensy.OnIMUChanged += Teensy_OnIMUChanged;
+        public Vector3 MarkerPosition => marker.position;
+        public ReadOnlyCollection<float> Track => Array.AsReadOnly(trackArray);
+        public ReadOnlyCollection<float> Errors => Array.AsReadOnly(errorArray);
+        public float SignedErrorPerc => errorArray.Average() / movement.WindowHeight * 0.5f;
 
-        nextPosition = marker.position;
-    }
+        [SerializeField]
+        private Teensy teensy;
+        [SerializeField]
+        private Transform marker;
+        [SerializeField]
+        private VerticalMovementSO movement;
+        [SerializeField, Range(0.05f, 0.3f)]
+        private float colliderRadius = 0.15f;
 
-    void Start()
-    {
-        int samplesCount = Mathf.FloorToInt(movement.TotalDuration / Time.fixedDeltaTime);
-        trackArray = new float[samplesCount];
-        errorArray = new float[samplesCount];
-    }
+        private bool isMoving;
+        private bool isTracking;
+        private Vector3 nextPosition;
+        private float[] trackArray;
+        private float[] errorArray;
+        private int trackSampleIdx;
+        private float time;
 
-    void Update()
-    {
-        if (!isMoving) return;
-
-        marker.position = Vector3.Lerp(marker.position, nextPosition, 0.6f);
-    }
-
-    void FixedUpdate()
-    {
-        Collider2D collider = Physics2D.OverlapCircle(marker.position, colliderRadius);
-        if (collider != null && collider.TryGetComponent(out Balloon balloon))
+        void OnEnable()
         {
-            balloon.Pop();
+            teensy.OnIMUChanged += Teensy_OnIMUChanged;
+
+            nextPosition = marker.position;
         }
 
-        if (isTracking && trackSampleIdx < errorArray.Length)
+        void Start()
         {
-            trackArray[trackSampleIdx] = marker.position.y + movement.WindowHeight * 0.5f;
-
-            float error = marker.position.y - movement.Evaluate(time, true);
-            errorArray[trackSampleIdx] = error;
-
-            time += Time.fixedDeltaTime;
-            trackSampleIdx++;
+            int samplesCount = Mathf.FloorToInt(movement.TotalDuration / Time.fixedDeltaTime);
+            trackArray = new float[samplesCount];
+            errorArray = new float[samplesCount];
         }
-    }
 
-    public void StartMovement()
-    {
-        isMoving = true;
-        StartCoroutine(TrackMovementCO());
-    }
+        void Update()
+        {
+            if (!isMoving) return;
 
-    public void StopMovement()
-    {
-        isMoving = false;
-    }
+            marker.position = Vector3.Lerp(marker.position, nextPosition, 0.6f);
+        }
 
-    private void Teensy_OnIMUChanged(object _sender, Teensy.OnIMUChangedEventArgs _event)
-    {
-        float y = _event.Value * movement.WindowHeight - movement.WindowHeight * 0.5f;
-        float jerkThreshold = 0.5f;
+        void FixedUpdate()
+        {
+            Collider2D collider = Physics2D.OverlapCircle(marker.position, colliderRadius);
+            if (collider != null && collider.TryGetComponent(out Balloon balloon))
+            {
+                balloon.Pop();
+            }
 
-        // Ignore too large values due to IMU noise
-        if (Mathf.Abs(nextPosition.y - y) >= jerkThreshold) return;
+            if (isTracking && trackSampleIdx < errorArray.Length)
+            {
+                trackArray[trackSampleIdx] = marker.position.y + movement.WindowHeight * 0.5f;
 
-        nextPosition = new(marker.position.x, y, 0);
-    }
+                float error = marker.position.y - movement.Evaluate(time, true);
+                errorArray[trackSampleIdx] = error;
 
-    private IEnumerator TrackMovementCO()
-    {
-        yield return new WaitForSeconds(MovementOutput.START_DELAY);
+                time += Time.fixedDeltaTime;
+                trackSampleIdx++;
+            }
+        }
 
-        trackSampleIdx = 0;
-        time = 0;
-        isTracking = true;
+        public void StartMovement()
+        {
+            isMoving = true;
+            StartCoroutine(TrackMovementCO());
+        }
 
-        yield return new WaitForSeconds(movement.TotalDuration);
+        public void StopMovement()
+        {
+            isMoving = false;
+        }
 
-        isTracking = false;
-    }
+        private void Teensy_OnIMUChanged(object _sender, Teensy.OnIMUChangedEventArgs _event)
+        {
+            float y = _event.Value * movement.WindowHeight - movement.WindowHeight * 0.5f;
+            float jerkThreshold = 0.5f;
 
-    void OnDisable()
-    {
-        teensy.OnIMUChanged -= Teensy_OnIMUChanged;
-    }
+            // Ignore too large values due to IMU noise
+            if (Mathf.Abs(nextPosition.y - y) >= jerkThreshold) return;
 
-    void OnDrawGizmos()
-    {
-        Gizmos.color = Color.green;
-        Gizmos.DrawWireSphere(marker.position, colliderRadius);
+            nextPosition = new(marker.position.x, y, 0);
+        }
+
+        private IEnumerator TrackMovementCO()
+        {
+            yield return new WaitForSeconds(MovementOutput.START_DELAY);
+
+            trackSampleIdx = 0;
+            time = 0;
+            isTracking = true;
+
+            yield return new WaitForSeconds(movement.TotalDuration);
+
+            isTracking = false;
+        }
+
+        void OnDisable()
+        {
+            teensy.OnIMUChanged -= Teensy_OnIMUChanged;
+        }
+
+        void OnDrawGizmos()
+        {
+            Gizmos.color = Color.green;
+            Gizmos.DrawWireSphere(marker.position, colliderRadius);
+        }
     }
 }

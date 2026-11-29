@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Assessment
@@ -15,16 +16,16 @@ namespace Assessment
         [SerializeField, Range(0.1f, 4)]
         private float range = 2.5f;
 
-        private Animator[] targetAnimators;
+        private List<Animator> targetAnimators = new();
 
         void OnEnable()
         {
             patient.OnTargetReached += OnTargetReached;
         }
 
-        void Start()
+        public void Initialize()
         {
-            targetAnimators = new Animator[patient.TargetAngles.Count];
+            Reset();
 
             for (int i = 0; i < patient.TargetAngles.Count; i++)
             {
@@ -35,13 +36,25 @@ namespace Assessment
                 Vector3 position = shankPivot.position + localPosition;
 
                 GameObject targetPosition = Instantiate(targetPositionPrefab, position, Quaternion.identity);
-                targetAnimators[i] = targetPosition.GetComponent<Animator>();
+                targetAnimators.Add(targetPosition.GetComponent<Animator>());
             }
         }
 
         private void OnTargetReached(object _sender, Patient.OnTargetReachedEventArgs _event)
         {
             targetAnimators[_event.TargetIndex].SetTrigger(TRIGGER_ANIM);
+        }
+
+        private void Reset()
+        {
+            if (targetAnimators.Count == 0) return;
+
+            foreach (Animator animator in targetAnimators)
+            {
+                Destroy(animator.gameObject);
+            }
+
+            targetAnimators.Clear();
         }
 
         void OnDisable()

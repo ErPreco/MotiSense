@@ -1,1 +1,4 @@
-public class PDToggleAudioData : PureDataBool { }
+namespace PathFollowTraining
+{
+    public class PDToggleAudioData : PureDataBool { }
+}

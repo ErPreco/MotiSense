@@ -1,83 +1,57 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class MenuUI : MonoBehaviour
+public class MenuUI : ActivablePanelUI
 {
-    [SerializeField]
-    private Teensy teensy;
-    [SerializeField]
-    private KneeMovement kneeMovement;
-    [SerializeField]
-    private GameObject panel;
-    [SerializeField]
-    private Button bendingCalibrationButton;
-    [SerializeField]
-    private Button extensionCalibrationButton;
-    [SerializeField]
-    private Toggle visualToggle;
-    [SerializeField]
-    private Toggle hapticToggle;
-    [SerializeField]
-    private Toggle audioToggle;
-    [SerializeField]
-    private Button startButton;
+    protected override bool StartHide => false;
 
-    private bool playVisual;
-    private bool playHaptic;
-    private bool playAudio;
+    [SerializeField]
+    private Button assessmentButton;
+    [SerializeField]
+    private Button pathFollowTrainingButton;
+    [SerializeField]
+    private Button calibrationButton;
+    [SerializeField]
+    private CalibrationUI calibrationUI;
+    [SerializeField]
+    private AssessmentUI assessmentUI;
+    [SerializeField]
+    private PathFollowTrainingUI pathFollowTrainingUI;
 
     void OnEnable()
     {
-        bendingCalibrationButton.onClick.AddListener(CalibrateBentKnee);
-        extensionCalibrationButton.onClick.AddListener(CalibrateExtendedKnee);
-        visualToggle.onValueChanged.AddListener(_v => playVisual = _v);
-        hapticToggle.onValueChanged.AddListener(_v => playHaptic = _v);
-        audioToggle.onValueChanged.AddListener(_v => playAudio = _v);
-        startButton.onClick.AddListener(StartTraining);
+        calibrationButton.onClick.AddListener(SelectCalibration);
+        assessmentButton.onClick.AddListener(SelectAssessment);
+        pathFollowTrainingButton.onClick.AddListener(SelectPathFollowTraining);
+
+        assessmentUI.OnAssessmentStarted += (_, _) => Hide();
     }
 
-    void Start()
+    private void SelectCalibration()
     {
-        Show();
+        calibrationUI.Show();
+        assessmentUI.Hide();
+        pathFollowTrainingUI.Hide();
     }
 
-    public void Open()
+    private void SelectAssessment()
     {
-        Show();
+        calibrationUI.Hide();
+        assessmentUI.Show();
+        pathFollowTrainingUI.Hide();
     }
 
-    private void CalibrateBentKnee()
+    private void SelectPathFollowTraining()
     {
-        IMUBendingCalibration IMUBendingCalibration = new();
-        teensy.Send(IMUBendingCalibration);
-    }
-
-    private void CalibrateExtendedKnee()
-    {
-        IMUExtensionCalibration IMUExtensionCalibration = new();
-        teensy.Send(IMUExtensionCalibration);
-    }
-
-    private void StartTraining()
-    {
-        kneeMovement.StartMovement(playVisual, playHaptic, playAudio);
-        Hide();
-    }
-
-    private void Show()
-    {
-        panel.SetActive(true);
-    }
-
-    private void Hide()
-    {
-        panel.SetActive(false);
+        calibrationUI.Hide();
+        assessmentUI.Hide();
+        pathFollowTrainingUI.Show();
     }
 
     void OnDisable()
     {
-        bendingCalibrationButton.onClick.RemoveListener(CalibrateBentKnee);
-        extensionCalibrationButton.onClick.RemoveListener(CalibrateExtendedKnee);
-        startButton.onClick.RemoveListener(StartTraining);
+        calibrationButton.onClick.RemoveListener(SelectCalibration);
+        assessmentButton.onClick.RemoveListener(SelectAssessment);
+        pathFollowTrainingButton.onClick.RemoveListener(SelectPathFollowTraining);
     }
 }

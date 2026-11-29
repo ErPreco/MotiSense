@@ -1,1 +1,4 @@
-public class PDAmplitudeData : PureDataInt { }
+namespace PathFollowTraining
+{
+    public class PDAmplitudeData : PureDataInt { }
+}

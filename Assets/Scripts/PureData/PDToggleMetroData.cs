@@ -1,1 +1,4 @@
-public class PDToggleMetroData : PureDataBool { }
+namespace PathFollowTraining
+{
+    public class PDToggleMetroData : PureDataBool { }
+}

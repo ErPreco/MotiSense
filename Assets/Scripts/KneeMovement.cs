@@ -3,55 +3,58 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public class KneeMovement : MonoBehaviour
+namespace PathFollowTraining
 {
-    [SerializeField]
-    private VerticalMovementSO movement;
-    [SerializeField]
-    private Patient patient;
-    [SerializeField]
-    private ReviewUI reviewUI;
-    [SerializeField]
-    private VisualMovementOutput visualMovementOutput;
-    [SerializeField]
-    private HapticMovementOutput hapticMovementOutput;
-    [SerializeField]
-    private AuditoryMovementOutput auditoryMovementOutput;
-
-    public void StartMovement(bool _playVisual, bool _playHaptic, bool _playAudio)
+    public class KneeMovement : MonoBehaviour
     {
-        StartCoroutine(StartMovementCO(_playVisual, _playHaptic, _playAudio));
-    }
+        [SerializeField]
+        private VerticalMovementSO movement;
+        [SerializeField]
+        private Patient patient;
+        [SerializeField]
+        private ReviewUI reviewUI;
+        [SerializeField]
+        private VisualMovementOutput visualMovementOutput;
+        [SerializeField]
+        private HapticMovementOutput hapticMovementOutput;
+        [SerializeField]
+        private AuditoryMovementOutput auditoryMovementOutput;
 
-    private IEnumerator StartMovementCO(bool _playVisual, bool _playHaptic, bool _playAudio)
-    {
-        patient.StartMovement();
-
-        List<MovementOutput> outputs = new();
-        if (_playVisual) outputs.Add(visualMovementOutput);
-        if (_playHaptic) outputs.Add(hapticMovementOutput);
-        if (_playAudio) outputs.Add(auditoryMovementOutput);
-
-        foreach (MovementOutput output in outputs)
+        public void StartMovement(bool _playVisual, bool _playHaptic, bool _playAudio)
         {
-            output.Start(movement, patient);
+            StartCoroutine(StartMovementCO(_playVisual, _playHaptic, _playAudio));
         }
 
-        float t = 0;
-        while (outputs.Any(output => !output.IsFinished))
+        private IEnumerator StartMovementCO(bool _playVisual, bool _playHaptic, bool _playAudio)
         {
+            patient.StartMovement();
+
+            List<MovementOutput> outputs = new();
+            if (_playVisual) outputs.Add(visualMovementOutput);
+            if (_playHaptic) outputs.Add(hapticMovementOutput);
+            if (_playAudio) outputs.Add(auditoryMovementOutput);
+
             foreach (MovementOutput output in outputs)
             {
-                if (output.IsFinished) continue;
-                output.Update(t);
+                output.Start(movement, patient);
             }
 
-            t += Time.deltaTime;
-            yield return null;
+            float t = 0;
+            while (outputs.Any(output => !output.IsFinished))
+            {
+                foreach (MovementOutput output in outputs)
+                {
+                    if (output.IsFinished) continue;
+                    output.Update(t);
+                }
+
+                t += Time.deltaTime;
+                yield return null;
+            }
+
+            patient.StopMovement();
+
+            reviewUI.StartReview(patient);
         }
-
-        patient.StopMovement();
-
-        reviewUI.StartReview(patient);
     }
 }
