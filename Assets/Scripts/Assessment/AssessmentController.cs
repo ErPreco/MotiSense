@@ -5,7 +5,7 @@ namespace Assessment
     public class AssessmentController : ActivableController
     {
         [SerializeField]
-        private AssessmentUI assessmentUI;
+        private AssessmentTabUI assessmentTabUI;
         [SerializeField]
         private Patient patient;
         [SerializeField]
@@ -13,10 +13,10 @@ namespace Assessment
 
         void OnEnable()
         {
-            assessmentUI.OnAssessmentStarted += AssessmentUI_OnAssessmentStarted;
+            assessmentTabUI.OnAssessmentStarted += AssessmentUI_OnAssessmentStarted;
         }
 
-        private void AssessmentUI_OnAssessmentStarted(object _sender, AssessmentUI.OnAssessmentStartedEventArgs _event)
+        private void AssessmentUI_OnAssessmentStarted(object _sender, AssessmentTabUI.OnAssessmentStartedEventArgs _event)
         {
             Show();
 
@@ -26,7 +26,7 @@ namespace Assessment
 
         void OnDisable()
         {
-            assessmentUI.OnAssessmentStarted -= AssessmentUI_OnAssessmentStarted;
+            assessmentTabUI.OnAssessmentStarted -= AssessmentUI_OnAssessmentStarted;
         }
     }
 }

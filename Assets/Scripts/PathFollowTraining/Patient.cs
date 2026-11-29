@@ -36,13 +36,6 @@ namespace PathFollowTraining
             nextPosition = marker.position;
         }
 
-        void Start()
-        {
-            // int samplesCount = Mathf.FloorToInt(movement.TotalDuration / Time.fixedDeltaTime);
-            // trackArray = new float[samplesCount];
-            // errorArray = new float[samplesCount];
-        }
-
         void Update()
         {
             if (!isMoving) return;

@@ -56,7 +56,7 @@ namespace PathFollowTraining
 
             patient.StopMovement();
 
-            reviewUI.StartReview(patient);
+            reviewUI.StartReview(movement, patient);
         }
     }
 }

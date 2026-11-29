@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class CalibrationUI : ActivablePanelUI
+public class CalibrationTabUI : ActivablePanelUI
 {
     [SerializeField]
     private Teensy teensy;

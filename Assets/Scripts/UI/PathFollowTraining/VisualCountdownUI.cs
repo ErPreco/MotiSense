@@ -4,21 +4,14 @@ using UnityEngine;
 
 namespace PathFollowTraining
 {
-    public class VisualCountdownUI : MonoBehaviour
+    public class VisualCountdownUI : ActivablePanelUI
     {
         private const string COUNTDOWN_TRIGGER = "numberPopup";
 
         [SerializeField]
-        private GameObject panel;
-        [SerializeField]
         private Animator animator;
         [SerializeField]
         private TMP_Text countdownText;
-
-        void Start()
-        {
-            panel.SetActive(false);
-        }
 
         public void StartCountdown(int _counts)
         {
@@ -27,7 +20,7 @@ namespace PathFollowTraining
 
         private IEnumerator CountdownCO(int _counts)
         {
-            panel.SetActive(true);
+            Show();
             WaitForSeconds waitForSeconds1 = new(1);
 
             for (int i = _counts; i > 0; i--)
@@ -38,7 +31,7 @@ namespace PathFollowTraining
                 yield return waitForSeconds1;
             }
 
-            panel.SetActive(false);
+            Hide();
         }
     }
 }

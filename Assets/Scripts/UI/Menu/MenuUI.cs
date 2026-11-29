@@ -1,3 +1,5 @@
+using Assessment;
+using PathFollowTraining;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -12,11 +14,11 @@ public class MenuUI : ActivablePanelUI
     [SerializeField]
     private Button calibrationButton;
     [SerializeField]
-    private CalibrationUI calibrationUI;
+    private CalibrationTabUI calibrationTabUI;
     [SerializeField]
-    private AssessmentUI assessmentUI;
+    private AssessmentTabUI assessmentTabUI;
     [SerializeField]
-    private PathFollowTrainingUI pathFollowTrainingUI;
+    private PathFollowTrainingTabUI pathFollowTrainingTabUI;
 
     void OnEnable()
     {
@@ -24,29 +26,29 @@ public class MenuUI : ActivablePanelUI
         assessmentButton.onClick.AddListener(SelectAssessment);
         pathFollowTrainingButton.onClick.AddListener(SelectPathFollowTraining);
 
-        assessmentUI.OnAssessmentStarted += (_, _) => Hide();
-        pathFollowTrainingUI.OnPathFollowTrainingStarted += (_, _) => Hide();
+        assessmentTabUI.OnAssessmentStarted += (_, _) => Hide();
+        pathFollowTrainingTabUI.OnPathFollowTrainingStarted += (_, _) => Hide();
     }
 
     private void SelectCalibration()
     {
-        calibrationUI.Show();
-        assessmentUI.Hide();
-        pathFollowTrainingUI.Hide();
+        calibrationTabUI.Show();
+        assessmentTabUI.Hide();
+        pathFollowTrainingTabUI.Hide();
     }
 
     private void SelectAssessment()
     {
-        calibrationUI.Hide();
-        assessmentUI.Show();
-        pathFollowTrainingUI.Hide();
+        calibrationTabUI.Hide();
+        assessmentTabUI.Show();
+        pathFollowTrainingTabUI.Hide();
     }
 
     private void SelectPathFollowTraining()
     {
-        calibrationUI.Hide();
-        assessmentUI.Hide();
-        pathFollowTrainingUI.Show();
+        calibrationTabUI.Hide();
+        assessmentTabUI.Hide();
+        pathFollowTrainingTabUI.Show();
     }
 
     void OnDisable()

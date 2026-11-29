@@ -18,7 +18,7 @@ namespace PathFollowTraining
 
         protected override void OnBegin()
         {
-            // visualCountdownUI.StartCountdown(START_DELAY);
+            visualCountdownUI.StartCountdown(START_DELAY);
         }
 
         protected override void OnUpdate()

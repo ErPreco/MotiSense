@@ -5,16 +5,16 @@ namespace PathFollowTraining
     public class PathFollowTrainingController : ActivableController
     {
         [SerializeField]
-        private PathFollowTrainingUI pathFollowTrainingUI;
+        private PathFollowTrainingTabUI pathFollowTrainingTabUI;
         [SerializeField]
         private PathFollowMovement pathFollowMovement;
 
         void OnEnable()
         {
-            pathFollowTrainingUI.OnPathFollowTrainingStarted += AssessmentUI_OnAssessmentStarted;
+            pathFollowTrainingTabUI.OnPathFollowTrainingStarted += AssessmentUI_OnAssessmentStarted;
         }
 
-        private void AssessmentUI_OnAssessmentStarted(object _sender, PathFollowTrainingUI.OnPathFollowTrainingStartedEventArgs _event)
+        private void AssessmentUI_OnAssessmentStarted(object _sender, PathFollowTrainingTabUI.OnPathFollowTrainingStartedEventArgs _event)
         {
             Show();
 
@@ -23,7 +23,7 @@ namespace PathFollowTraining
 
         void OnDisable()
         {
-            pathFollowTrainingUI.OnPathFollowTrainingStarted -= AssessmentUI_OnAssessmentStarted;
+            pathFollowTrainingTabUI.OnPathFollowTrainingStarted -= AssessmentUI_OnAssessmentStarted;
         }
     }
 }
