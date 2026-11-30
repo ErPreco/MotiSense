@@ -44,5 +44,16 @@ namespace PathFollowTraining
 
             ballonsTransformQueue.Enqueue(balloon.transform);
         }
+
+        protected override void OnStop()
+        {
+            visualCountdownUI.Hide();
+
+            foreach (Transform balloonTransform in ballonsTransformQueue)
+            {
+                Object.Destroy(balloonTransform.gameObject);
+            }
+            ballonsTransformQueue.Clear();
+        }
     }
 }

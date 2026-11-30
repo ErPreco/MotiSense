@@ -313,7 +313,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 1
+  m_text: 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1116,10 +1116,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuButtonUI
   menuUI: {fileID: 1721148692}
-  assessmentController: {fileID: 2018059108}
-  pathFollowTrainingController: {fileID: 594230026}
-  visualCountdownUI: {fileID: 1250814252}
-  reviewUI: {fileID: 1538406987}
 --- !u!1 &184255424
 GameObject:
   m_ObjectHideFlags: 0
@@ -1688,7 +1684,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Movement
   patient: {fileID: 1543203637}
-  reviewUI: {fileID: 1538406987}
   visualOutput:
     tickRate: 1
     balloonPrefab: {fileID: 8988182394545809032, guid: 9ca1a61840c7bb7408198e7e9ac4cc91, type: 3}
@@ -1703,7 +1698,6 @@ MonoBehaviour:
     toggleMetroData: {fileID: 1252001263}
     toggleAudioData: {fileID: 1252001262}
     frequencyData: {fileID: 632316792}
-    amplitudeData: {fileID: 1252001264}
     minFrequency: 150
     maxFrequency: 500
     amp: 0
@@ -3309,7 +3303,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PathFollowTraining.PathFollowTrainingController
   content: {fileID: 1600507041}
   pathFollowTrainingTabUI: {fileID: 526711170}
+  menuButtonUI: {fileID: 156557483}
+  patient: {fileID: 1543203637}
   pathFollowMovement: {fileID: 310938199}
+  reviewUI: {fileID: 1538406987}
 --- !u!1 &609190200
 GameObject:
   m_ObjectHideFlags: 0
@@ -8325,7 +8322,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.Media.Osc.Components::Unity.Media.Osc.OscMessageOutput
   m_Sender: {fileID: 87676420}
-  m_Address: /ASSESSMENT
+  m_Address: /ASSESSMENT/BELL
   m_Arguments:
   - m_Object: {fileID: 809633576}
     m_Component: {fileID: 809633578}
@@ -9943,6 +9940,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AssessmentController
   content: {fileID: 803620103}
   assessmentTabUI: {fileID: 562015431}
+  menuButtonUI: {fileID: 156557483}
   patient: {fileID: 2032548701}
   visualOutput: {fileID: 1416012774}
 --- !u!1 &2032548699
@@ -9971,7 +9969,7 @@ Transform:
   m_GameObject: {fileID: 2032548699}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.61, y: -0.38, z: 0}
+  m_LocalPosition: {x: -2.61, y: 0.54, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

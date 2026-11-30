@@ -73,10 +73,16 @@ namespace PathFollowTraining
             }
         }
 
+        public void Stop()
+        {
+            OnStop();
+        }
+
         protected virtual void OnStart() { }
         protected virtual void OnBegin() { }
         protected virtual void OnUpdate() { }
         protected virtual void OnTick(float _localTime, float _value) { }
+        protected virtual void OnStop() { }
         protected virtual void OnFinish() { }
     }
 }

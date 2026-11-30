@@ -40,21 +40,19 @@ namespace Assessment
             }
         }
 
-        private void OnTargetReached(object _sender, Patient.OnTargetReachedEventArgs _event)
+        public void Reset()
         {
-            targetAnimators[_event.TargetIndex].SetTrigger(TRIGGER_ANIM);
-        }
-
-        private void Reset()
-        {
-            if (targetAnimators.Count == 0) return;
-
             foreach (Animator animator in targetAnimators)
             {
                 Destroy(animator.gameObject);
             }
 
             targetAnimators.Clear();
+        }
+
+        private void OnTargetReached(object _sender, Patient.OnTargetReachedEventArgs _event)
+        {
+            targetAnimators[_event.TargetIndex].SetTrigger(TRIGGER_ANIM);
         }
 
         void OnDisable()

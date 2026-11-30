@@ -2,10 +2,12 @@ using UnityEngine;
 
 namespace Assessment
 {
-    public class AssessmentController : ActivableController
+    public class AssessmentController : ActivableController, IActivityController
     {
         [SerializeField]
         private AssessmentTabUI assessmentTabUI;
+        [SerializeField]
+        private MenuButtonUI menuButtonUI;
         [SerializeField]
         private Patient patient;
         [SerializeField]
@@ -16,8 +18,17 @@ namespace Assessment
             assessmentTabUI.OnAssessmentStarted += AssessmentUI_OnAssessmentStarted;
         }
 
+        public void Reset()
+        {
+            visualOutput.Reset();
+
+            Hide();
+        }
+
         private void AssessmentUI_OnAssessmentStarted(object _sender, AssessmentTabUI.OnAssessmentStartedEventArgs _event)
         {
+            menuButtonUI.SetActiveController(this);
+
             Show();
 
             patient.Initialize(_event.Data);

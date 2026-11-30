@@ -13,8 +13,6 @@ namespace PathFollowTraining
         private PDToggleAudioData toggleAudioData;
         [SerializeField]
         private PDFrequencyData frequencyData;
-        [SerializeField]
-        private PDAmplitudeData amplitudeData;
         [SerializeField, Range(0, 300)]
         private uint minFrequency = 150;
         [SerializeField, Range(200, 800)]
@@ -39,8 +37,7 @@ namespace PathFollowTraining
         {
             uint frequencyDelta = maxFrequency - minFrequency;
             int frequency = (int)(minFrequency + _value / Movement.WindowHeight * frequencyDelta);
-            // frequencyData.Send(frequency);
-            amplitudeData.Send(amp);
+            frequencyData.Send(frequency);
         }
 
         protected override void OnFinish()

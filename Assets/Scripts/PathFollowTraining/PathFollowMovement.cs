@@ -9,8 +9,8 @@ namespace PathFollowTraining
     {
         [SerializeField]
         private Patient patient;
-        [SerializeField]
-        private ReviewUI reviewUI;
+        // [SerializeField]
+        // private ReviewUI reviewUI;
         [SerializeField]
         private VisualOutput visualOutput;
         [SerializeField]
@@ -18,18 +18,12 @@ namespace PathFollowTraining
         [SerializeField]
         private AuditoryOutput auditoryOutput;
 
-        private MovementData movement;
+        private bool stopMovement;
 
-        public void StartMovement(PathFollowTrainingData _data)
+        public async Awaitable<bool> StartMovement(PathFollowTrainingData _data, MovementData _movement)
         {
-            movement = new(_data.UpDownDuration, _data.HoldingDuration, _data.Reps);
-
-            StartCoroutine(StartMovementCO(_data));
-        }
-
-        private IEnumerator StartMovementCO(PathFollowTrainingData _data)
-        {
-            patient.StartMovement(movement);
+            stopMovement = false;
+            patient.StartMovement(_movement);
 
             List<PathFollowOutput> outputs = new();
             if (_data.PlayVisual) outputs.Add(visualOutput);
@@ -38,12 +32,21 @@ namespace PathFollowTraining
 
             foreach (PathFollowOutput output in outputs)
             {
-                output.Start(movement, patient);
+                output.Start(_movement, patient);
             }
 
             float t = 0;
             while (outputs.Any(output => !output.IsFinished))
             {
+                if (stopMovement)
+                {
+                    foreach (PathFollowOutput output in outputs)
+                    {
+                        output.Stop();
+                    }
+                    return false;
+                }
+
                 foreach (PathFollowOutput output in outputs)
                 {
                     if (output.IsFinished) continue;
@@ -51,12 +54,17 @@ namespace PathFollowTraining
                 }
 
                 t += Time.deltaTime;
-                yield return null;
+                await Awaitable.NextFrameAsync();
             }
 
             patient.StopMovement();
 
-            reviewUI.StartReview(movement, patient);
+            return true;
+        }
+
+        public void StopMovement()
+        {
+            stopMovement = true;
         }
     }
 }
