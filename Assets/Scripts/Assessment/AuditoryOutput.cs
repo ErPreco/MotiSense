@@ -7,9 +7,9 @@ namespace Assessment
         [SerializeField]
         private Patient patient;
         [SerializeField]
-        private PDBellIndex PDBellIndex;
-        [SerializeField]
         private PDPlayBells PDPlayBells;
+        [SerializeField]
+        private PDBellIndex PDBellIndex;
 
         void OnEnable()
         {

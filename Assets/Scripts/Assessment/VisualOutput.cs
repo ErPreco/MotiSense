@@ -41,9 +41,9 @@ namespace Assessment
                 }
             }
 
-            for (int i = 0; i < patient.ActiveTargets; i++)
+            for (int i = 0; i < targetAnimators.Length; i++)
             {
-                targetAnimators[i].gameObject.SetActive(true);
+                targetAnimators[i].gameObject.SetActive(i < patient.ActiveTargets);
             }
         }
 

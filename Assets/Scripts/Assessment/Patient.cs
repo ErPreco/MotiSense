@@ -13,6 +13,7 @@ namespace Assessment
         }
         public ReadOnlyCollection<int> TargetAngles => Array.AsReadOnly(targetAngles ?? InitializeTargetsArray());
         public int ActiveTargets { get; private set; }
+        public float ProgressPerc { get; private set; }
 
         [SerializeField]
         private Teensy teensy;
@@ -25,6 +26,7 @@ namespace Assessment
         private int targetReachedCount = 1;     // Skips the first target position since the knee starts relaxed
         private bool isAscending = true;
         private float prevIMUValue;
+        private float maxTargetAngle;
 
         // TODO: ONLY FOR TEST
         [Space, SerializeField]
@@ -91,6 +93,9 @@ namespace Assessment
         public void Initialize(AssessmentData _data)
         {
             ActiveTargets = _data.TargetsCount;
+            maxTargetAngle = 90f / (targetsCount - 1) * (ActiveTargets - 1);
+            ProgressPerc = 0;
+            prevIMUValue = 0;
         }
 
         private void Teensy_OnIMUChanged(object _sender, Teensy.OnIMUChangedEventArgs _event)
@@ -102,6 +107,8 @@ namespace Assessment
             prevIMUValue = _event.Value;
 
             float angle = _event.Value * 90;
+
+            ProgressPerc = Mathf.Clamp01(angle / maxTargetAngle);
             shankPivot.rotation = Quaternion.Euler(0, 0, angle);
 
             if (isAscending)
