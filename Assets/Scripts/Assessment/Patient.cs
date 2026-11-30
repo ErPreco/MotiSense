@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using UnityEngine;
 
@@ -12,16 +11,17 @@ namespace Assessment
         {
             public int TargetIndex;
         }
-        public ReadOnlyCollection<int> TargetAngles => (targetAngles ?? InitializeTargetsArray()).AsReadOnly();
+        public ReadOnlyCollection<int> TargetAngles => Array.AsReadOnly(targetAngles ?? InitializeTargetsArray());
+        public int ActiveTargets { get; private set; }
 
         [SerializeField]
         private Teensy teensy;
         [SerializeField]
         private Transform shankPivot;
+        [SerializeField, Range(2, 9)]
+        private int targetsCount = 5;
 
-        private int maxAngle;
-        private int targetsCount;
-        private readonly List<int> targetAngles = new();
+        private int[] targetAngles;
         private int targetReachedCount = 1;     // Skips the first target position since the knee starts relaxed
         private bool isAscending = true;
         private float prevIMUValue;
@@ -46,14 +46,14 @@ namespace Assessment
 
             if (isAscending)
             {
-                if (angle >= targetAngles[targetReachedCount])
+                if (angle >= TargetAngles[targetReachedCount])
                 {
                     OnTargetReached?.Invoke(this, new OnTargetReachedEventArgs
                     {
                         TargetIndex = targetReachedCount
                     });
 
-                    if (targetReachedCount < targetAngles.Count - 1)
+                    if (targetReachedCount < ActiveTargets - 1)
                     {
                         targetReachedCount++;
                     }
@@ -67,7 +67,7 @@ namespace Assessment
             }
             else
             {
-                if (angle <= targetAngles[targetReachedCount])
+                if (angle <= TargetAngles[targetReachedCount])
                 {
                     OnTargetReached?.Invoke(this, new OnTargetReachedEventArgs
                     {
@@ -90,10 +90,7 @@ namespace Assessment
 
         public void Initialize(AssessmentData _data)
         {
-            maxAngle = _data.MaxAngle;
-            targetsCount = _data.TargetsCount;
-
-            InitializeTargetsArray();
+            ActiveTargets = _data.TargetsCount;
         }
 
         private void Teensy_OnIMUChanged(object _sender, Teensy.OnIMUChangedEventArgs _event)
@@ -109,14 +106,14 @@ namespace Assessment
 
             if (isAscending)
             {
-                if (angle >= targetAngles[targetReachedCount])
+                if (angle >= TargetAngles[targetReachedCount])
                 {
                     OnTargetReached?.Invoke(this, new OnTargetReachedEventArgs
                     {
                         TargetIndex = targetReachedCount
                     });
 
-                    if (targetReachedCount < targetAngles.Count - 1)
+                    if (targetReachedCount < ActiveTargets - 1)
                     {
                         targetReachedCount++;
                     }
@@ -130,7 +127,7 @@ namespace Assessment
             }
             else
             {
-                if (angle <= targetAngles[targetReachedCount])
+                if (angle <= TargetAngles[targetReachedCount])
                 {
                     OnTargetReached?.Invoke(this, new OnTargetReachedEventArgs
                     {
@@ -151,18 +148,32 @@ namespace Assessment
             }
         }
 
-        private List<int> InitializeTargetsArray()
+        private int[] InitializeTargetsArray()
         {
-            targetAngles.Clear();
-
-            // The total amount of targets includes also the 0 and maxAngle angles
-            int stepAngle = maxAngle / (targetsCount - 1);
-            for (int i = 0; i < targetsCount; i++)
+            if (targetAngles == null)
             {
-                targetAngles.Add(i * stepAngle);
+                targetAngles = new int[targetsCount];
+                for (int i = 0; i < targetsCount; i++)
+                {
+                    targetAngles[i] = 90 / targetsCount * i;
+                }
             }
+
             return targetAngles;
         }
+
+        // private List<int> InitializeTargetsArray()
+        // {
+        //     targetAngles.Clear();
+
+        //     // The total amount of targets includes also the 0 and maxAngle angles
+        //     int stepAngle = maxAngle / (activeTargets - 1);
+        //     for (int i = 0; i < activeTargets; i++)
+        //     {
+        //         targetAngles.Add(i * stepAngle);
+        //     }
+        //     return targetAngles;
+        // }
 
         void OnDisable()
         {

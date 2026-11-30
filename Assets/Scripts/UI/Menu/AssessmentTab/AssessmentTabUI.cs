@@ -13,8 +13,6 @@ namespace Assessment
         }
 
         [SerializeField]
-        private MaxAngleSelectorUI maxAngleSelectorUI;
-        [SerializeField]
         private TargetsCountSelectorUI targetsCountSelectorUI;
         [SerializeField]
         private Button startButton;
@@ -30,7 +28,8 @@ namespace Assessment
 
             OnAssessmentStarted?.Invoke(this, new OnAssessmentStartedEventArgs
             {
-                Data = new(maxAngleSelectorUI.Value, targetsCountSelectorUI.Value)
+                // Adds 1 to consider the 0 position too.
+                Data = new(targetsCountSelectorUI.Value + 1)
             });
         }
 
