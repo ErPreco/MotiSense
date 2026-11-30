@@ -1313,6 +1313,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DMAudio
   patient: {fileID: 2032548701}
   PDBellIndex: {fileID: 809633578}
+  PDPlayBells: {fileID: 748163129}
 --- !u!1 &239853196
 GameObject:
   m_ObjectHideFlags: 0
@@ -2984,7 +2985,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AssessmentUI
   panel: {fileID: 1626941836}
-  maxAngleSelectorUI: {fileID: 0}
   targetsCountSelectorUI: {fileID: 404967949}
   startButton: {fileID: 1757490450}
 --- !u!1 &572988775
@@ -4221,6 +4221,50 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &748163127
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 748163128}
+  - component: {fileID: 748163129}
+  m_Layer: 0
+  m_Name: Play
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &748163128
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 748163127}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1603606624}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &748163129
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 748163127}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3de20f16f190be45bbbb7760ac8f054, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Assessment.PDPlayBells
 --- !u!1 &784105288
 GameObject:
   m_ObjectHideFlags: 0
@@ -7536,6 +7580,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1603606624}
+  - component: {fileID: 1603606626}
   - component: {fileID: 1603606625}
   m_Layer: 0
   m_Name: Assessment
@@ -7557,6 +7602,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 748163128}
   - {fileID: 809633577}
   m_Father: {fileID: 87676419}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -7588,6 +7634,35 @@ MonoBehaviour:
     - rid: 4220249527353081948
       type: {class: ArgumentOutputInt32, ns: Unity.Media.Osc.Arguments, asm: Unity.Media.Osc.Components}
       data: 
+--- !u!114 &1603606626
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1603606623}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f3d5eb5de1c0194da44658e69474766, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Media.Osc.Components::Unity.Media.Osc.OscMessageOutput
+  m_Sender: {fileID: 87676420}
+  m_Address: /ASSESSMENT/PLAY
+  m_Arguments:
+  - m_Object: {fileID: 748163127}
+    m_Component: {fileID: 748163129}
+    m_MemberType: 2
+    m_MemberValueType: Boolean
+    m_MemberName: Value
+    m_Output:
+      rid: 4220249578177036388
+  references:
+    version: 2
+    RefIds:
+    - rid: 4220249578177036388
+      type: {class: ArgumentOutputBool, ns: Unity.Media.Osc.Arguments, asm: Unity.Media.Osc.Components}
+      data:
+        m_SendAsTags: 0
 --- !u!1 &1620048271
 GameObject:
   m_ObjectHideFlags: 0

@@ -155,25 +155,12 @@ namespace Assessment
                 targetAngles = new int[targetsCount];
                 for (int i = 0; i < targetsCount; i++)
                 {
-                    targetAngles[i] = 90 / targetsCount * i;
+                    targetAngles[i] = 90 / (targetsCount - 1) * i;
                 }
             }
 
             return targetAngles;
         }
-
-        // private List<int> InitializeTargetsArray()
-        // {
-        //     targetAngles.Clear();
-
-        //     // The total amount of targets includes also the 0 and maxAngle angles
-        //     int stepAngle = maxAngle / (activeTargets - 1);
-        //     for (int i = 0; i < activeTargets; i++)
-        //     {
-        //         targetAngles.Add(i * stepAngle);
-        //     }
-        //     return targetAngles;
-        // }
 
         void OnDisable()
         {
