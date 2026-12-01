@@ -60,6 +60,11 @@ namespace PathFollowTraining
             teensy.Send(ERMActuator);
         }
 
+        protected override void OnStop()
+        {
+            teensy.Send(zeroERMActuator);
+        }
+
         protected override void OnFinish()
         {
             teensy.Send(zeroERMActuator);

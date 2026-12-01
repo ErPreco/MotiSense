@@ -2,12 +2,11 @@ using UnityEngine;
 
 namespace Assessment
 {
-    public class VisualOutput : MonoBehaviour
+    [System.Serializable]
+    public class VisualOutput : AssessmentOutput
     {
         private const string TRIGGER_ANIM = "bounce";
 
-        [SerializeField]
-        private Patient patient;
         [SerializeField]
         private GameObject targetPositionPrefab;
         [SerializeField]
@@ -17,52 +16,46 @@ namespace Assessment
 
         private Animator[] targetAnimators;
 
-        void OnEnable()
+        protected override void OnStart()
         {
-            patient.OnTargetReached += OnTargetReached;
-        }
+            Patient.OnTargetReached += Patient_OnTargetReached;
 
-        public void Initialize()
-        {
             if (targetAnimators == null)
             {
-                targetAnimators = new Animator[patient.TargetAngles.Count];
+                targetAnimators = new Animator[Patient.TargetAngles.Count];
 
                 for (int i = 0; i < targetAnimators.Length; i++)
                 {
-                    float radAngle = (patient.TargetAngles[i] - 90) * Mathf.PI / 180;
+                    float radAngle = (Patient.TargetAngles[i] - 90) * Mathf.PI / 180;
                     float x = Mathf.Cos(radAngle);
                     float y = Mathf.Sin(radAngle);
                     Vector3 localPosition = range * new Vector3(x, y);
                     Vector3 position = shankPivot.position + localPosition;
 
-                    GameObject targetPosition = Instantiate(targetPositionPrefab, position, Quaternion.identity);
+                    GameObject targetPosition = Object.Instantiate(targetPositionPrefab, position, Quaternion.identity);
                     targetAnimators[i] = targetPosition.GetComponent<Animator>();
                 }
             }
 
             for (int i = 0; i < targetAnimators.Length; i++)
             {
-                targetAnimators[i].gameObject.SetActive(i < patient.ActiveTargets);
+                targetAnimators[i].gameObject.SetActive(i < Patient.ActiveTargets);
             }
         }
 
-        public void Reset()
-        {
-            foreach (Animator animator in targetAnimators)
-            {
-                animator.gameObject.SetActive(false);
-            }
-        }
-
-        private void OnTargetReached(object _sender, Patient.OnTargetReachedEventArgs _event)
+        private void Patient_OnTargetReached(object _sender, Patient.OnTargetReachedEventArgs _event)
         {
             targetAnimators[_event.TargetIndex].SetTrigger(TRIGGER_ANIM);
         }
 
-        void OnDisable()
+        protected override void OnStop()
         {
-            patient.OnTargetReached -= OnTargetReached;
+            Patient.OnTargetReached -= Patient_OnTargetReached;
+
+            foreach (Animator animator in targetAnimators)
+            {
+                animator.gameObject.SetActive(false);
+            }
         }
     }
 }

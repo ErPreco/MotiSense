@@ -90,7 +90,7 @@ namespace Assessment
             }
         }
 
-        public void Initialize(AssessmentData _data)
+        public void StartMovement(AssessmentData _data)
         {
             ActiveTargets = _data.TargetsCount;
             maxTargetAngle = 90f / (targetsCount - 1) * (ActiveTargets - 1);

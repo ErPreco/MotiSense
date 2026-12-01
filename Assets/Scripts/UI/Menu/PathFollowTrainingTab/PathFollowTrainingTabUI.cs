@@ -38,7 +38,7 @@ namespace PathFollowTraining
                         holdingDurationSelectorUI.Value,
                         repsSelectorUI.Value,
                         true,
-                        false,
+                        true,
                         true
                     )
             });

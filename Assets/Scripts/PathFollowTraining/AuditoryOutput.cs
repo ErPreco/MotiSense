@@ -40,6 +40,11 @@ namespace PathFollowTraining
             frequencyData.Send(frequency);
         }
 
+        protected override void OnStop()
+        {
+            toggleAudioData.Send(false);
+        }
+
         protected override void OnFinish()
         {
             toggleAudioData.Send(false);

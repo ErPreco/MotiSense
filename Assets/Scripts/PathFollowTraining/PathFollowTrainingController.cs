@@ -35,8 +35,10 @@ namespace PathFollowTraining
             Show();
 
             MovementData movement = new(_event.Data.UpDownDuration, _event.Data.HoldingDuration, _event.Data.Reps);
-            bool isMovementFinished = await pathFollowMovement.StartMovement(_event.Data, movement);
+            patient.StartMovement(movement);
+            bool isMovementFinished = await pathFollowMovement.StartMovement(_event.Data, movement, patient);
 
+            patient.StopMovement();
             if (isMovementFinished)
             {
                 reviewUI.StartReview(movement, patient);

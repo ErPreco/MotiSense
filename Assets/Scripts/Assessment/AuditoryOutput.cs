@@ -2,18 +2,17 @@ using UnityEngine;
 
 namespace Assessment
 {
-    public class AuditoryOutput : MonoBehaviour
+    [System.Serializable]
+    public class AuditoryOutput : AssessmentOutput
     {
         [SerializeField]
-        private Patient patient;
-        [SerializeField]
-        private PDPlayBells PDPlayBells;
+        private PDToggleAudioData PDPlayBells;
         [SerializeField]
         private PDBellIndex PDBellIndex;
 
-        void OnEnable()
+        protected override void OnStart()
         {
-            patient.OnTargetReached += OnTargetReached;
+            Patient.OnTargetReached += OnTargetReached;
 
             PDPlayBells.Send(true);
         }
@@ -23,9 +22,9 @@ namespace Assessment
             PDBellIndex.Send(_event.TargetIndex);
         }
 
-        void OnDisable()
+        protected override void OnStop()
         {
-            patient.OnTargetReached -= OnTargetReached;
+            Patient.OnTargetReached -= OnTargetReached;
 
             PDPlayBells.Send(false);
         }

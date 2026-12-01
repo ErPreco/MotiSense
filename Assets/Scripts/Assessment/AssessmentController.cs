@@ -11,7 +11,7 @@ namespace Assessment
         [SerializeField]
         private Patient patient;
         [SerializeField]
-        private VisualOutput visualOutput;
+        private AssessmentMovement assessmentMovement;
 
         void OnEnable()
         {
@@ -20,7 +20,7 @@ namespace Assessment
 
         public void Reset()
         {
-            visualOutput.Reset();
+            assessmentMovement.StopMovement();
 
             Hide();
         }
@@ -31,8 +31,8 @@ namespace Assessment
 
             Show();
 
-            patient.Initialize(_event.Data);
-            visualOutput.Initialize();
+            patient.StartMovement(_event.Data);
+            assessmentMovement.StartMovement();
         }
 
         void OnDisable()

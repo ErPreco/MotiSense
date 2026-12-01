@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -8,10 +7,6 @@ namespace PathFollowTraining
     public class PathFollowMovement : MonoBehaviour
     {
         [SerializeField]
-        private Patient patient;
-        // [SerializeField]
-        // private ReviewUI reviewUI;
-        [SerializeField]
         private VisualOutput visualOutput;
         [SerializeField]
         private HapticOutput hapticOutput;
@@ -20,10 +15,9 @@ namespace PathFollowTraining
 
         private bool stopMovement;
 
-        public async Awaitable<bool> StartMovement(PathFollowTrainingData _data, MovementData _movement)
+        public async Awaitable<bool> StartMovement(PathFollowTrainingData _data, MovementData _movement, Patient _patient)
         {
             stopMovement = false;
-            patient.StartMovement(_movement);
 
             List<PathFollowOutput> outputs = new();
             if (_data.PlayVisual) outputs.Add(visualOutput);
@@ -32,7 +26,7 @@ namespace PathFollowTraining
 
             foreach (PathFollowOutput output in outputs)
             {
-                output.Start(_movement, patient);
+                output.Start(_movement, _patient);
             }
 
             float t = 0;
@@ -56,8 +50,6 @@ namespace PathFollowTraining
                 t += Time.deltaTime;
                 await Awaitable.NextFrameAsync();
             }
-
-            patient.StopMovement();
 
             return true;
         }
