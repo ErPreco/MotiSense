@@ -17,7 +17,7 @@ public class ERMActuator : BaseSerializer
 
     public override string Serialize()
     {
-        string code = GetMessageCode("H", "ERM");
+        string code = GetMessageCode("A", "ERM");
         int actuatorValue = Mathf.RoundToInt(minActuatorPower + value * (maxActuatorPower - minActuatorPower));
         return code + actuatorValue;
     }

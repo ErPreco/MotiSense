@@ -10,34 +10,52 @@
 
     - `C` : configuration
 
-        - `AWR` : analog write resolution
+        - `AWR`     (int)    : analog write resolution
     
     - `K` : knee
+    
+        - `BPC`              : bended pose calibrated
+        
+        - `EPC`              : extended pose calibrated
 
-        - `PERC` : percentage of the bending, from 0 (bent) to 1 (extended)
+        - `PERC`    (float)  : percentage of the bending, from 0 (bent) to 1 (extended)
     
     - `E` : error
+    
+        - `IMSG`    (string) : invalid message sent (from Unity to Teensy)
 
-        - ``
+        - `NOIMU`   (string) : no IMU (BNO055) detected
+        
+        - `NOIMUC`  (string) : no calibration found in the IMU EEPROM
+        
+        - `IEPC`    (string) : invalid extended pose calibration
     
     Teensy topics and sub-topics
 
     - `S` : sensor
 
-        - `IMUBC` : IMU bending calibration
+        - `IMUBC`   (float)  : IMU bending calibration
     
-        - `IMUEC` : IMU extension calibration
+        - `IMUEC`   (float)  : IMU extension calibration
 
     - `H` : haptic
 
-        - `ERM` : intensity value of analog write for ERM actuator
+        - `ERM`     (float)  : intensity value of analog write for ERM actuator
 
 - `v` : value
 
 # Unity-PureData Protocol
 
-- Toggle metro  (bool)  : turn on/off the metronome before the actual movement start
+- Assessment
 
-- Toggle audio  (bool)  : turn on/off the audio for the actual movement
+    - Toogle audio  (bool)   : turn on/off the audio for the actual movement
 
-- Frequency     (int)   : set the frequency of the audio according to the movement
+    - Bell index    (int)    : set the file index to play
+
+- Path Follow Training
+
+    - Toggle metro  (bool)   : turn on/off the metronome before the actual movement start
+
+    - Toggle audio  (bool)   : turn on/off the audio for the actual movement
+
+    - Frequency     (int)    : set the frequency of the audio according to the movement

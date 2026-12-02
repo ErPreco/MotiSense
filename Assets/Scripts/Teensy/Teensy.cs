@@ -15,12 +15,15 @@ public partial class Teensy : MonoBehaviour
     {
         public float Value;
     }
+    public event EventHandler OnBendedPoseCalibrated;
+    public event EventHandler OnExtendedPoseCalibrated;
+    public event EventHandler OnInvalidExtendedPoseCalibration;
 
     [SerializeField]
     private string portName;
 
     private SerialPort port;
-    private readonly Regex protocolRegex = new(@"^(?<dest>[TU])(?<topic>[A-Z])(?:,(?<sub>[A-Z0-9]+))?:(?<value>-?\d+(?:\.\d+)?)$");
+    private readonly Regex protocolRegex = new(@"^(?<dest>[TU])(?<topic>[A-Z])(?:,(?<sub>[A-Z0-9]+))?:(?:(?<num>-?\d+(?:\.\d+)?)|(?<str>.*))$");
 
     void Start()
     {
@@ -71,10 +74,18 @@ public partial class Teensy : MonoBehaviour
 
         string topic = match.Groups["topic"].Value;
         string sub = match.Groups["sub"].Success ? match.Groups["sub"].Value : null;
-        // CultureInfo.InvariantCulture forces to expect a dot as decimal separator, as Teensy does,
-        // regardless of the computer's language settings (e.g. in Italy the comma is used instead).
-        float value = float.Parse(match.Groups["value"].Value, CultureInfo.InvariantCulture);
-        // if (!float.TryParse(match.Groups["value"].Value, NumberStyles.None, CultureInfo.InvariantCulture, out float value)) return;
+        float numValue = 0;
+        string strValue = "";
+        if (match.Groups["num"].Success)
+        {
+            // CultureInfo.InvariantCulture forces to expect a dot as decimal separator, as Teensy does,
+            // regardless of the computer's language settings (e.g. in Italy the comma is used instead).
+            numValue = float.Parse(match.Groups["num"].Value, CultureInfo.InvariantCulture);
+        }
+        else
+        {
+            strValue = match.Groups["str"].Value;
+        }
 
         switch (topic)
         {
@@ -84,7 +95,7 @@ public partial class Teensy : MonoBehaviour
                 {
                     // Analog Write Resolution
                     case "AWR":
-                        ANALOG_WRITE_RES = (int)value;
+                        ANALOG_WRITE_RES = (int)numValue;
                         break;
                     default:
                         return;
@@ -94,12 +105,45 @@ public partial class Teensy : MonoBehaviour
             case "K":
                 switch (sub)
                 {
+                    // Bended pose calibrated
+                    case "BPC":
+                        OnBendedPoseCalibrated?.Invoke(this, EventArgs.Empty);
+                        break;
+                    // Extended pose calibrated
+                    case "EPC":
+                        OnExtendedPoseCalibrated?.Invoke(this, EventArgs.Empty);
+                        break;
                     // Bending percentage
                     case "PERC":
                         OnIMUChanged?.Invoke(this, new OnIMUChangedEventArgs
                         {
-                            Value = value
+                            Value = numValue
                         });
+                        break;
+                    default:
+                        return;
+                }
+                break;
+            // Error
+            case "E":
+                switch (sub)
+                {
+                    // Invalid message sent
+                    case "IMSG":
+                        Debug.LogWarning(strValue);
+                        break;
+                    // No IMU detected
+                    case "NOIMU":
+                        Debug.LogWarning(strValue);
+                        break;
+                    // No IMU calibration found in the EEPROM
+                    case "NOIMUC":
+                        Debug.LogWarning(strValue);
+                        break;
+                    // invalid extended pose calibration
+                    case "IEPC":
+                        Debug.LogWarning(strValue);
+                        OnInvalidExtendedPoseCalibration?.Invoke(this, EventArgs.Empty);
                         break;
                     default:
                         return;
