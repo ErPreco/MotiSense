@@ -2,48 +2,62 @@ using UnityEngine;
 
 public class MovementData
 {
-    /// <summary>Duration in seconds of the individual up and down movement (not the total duration).</summary>
-    public int UpDownDuration { get; private set; }
-    /// <summary>Duration in seconds of the individual up and down holding position (not the total duration).</summary>
-    public int HoldingDuration { get; private set; }
+    public int AscendDuration { get; private set; }
+    public int HoldDuration { get; private set; }
+    public int DescendDuration { get; private set; }
+    public int RestDuration { get; private set; }
     public int Reps { get; private set; }
     public float Speed { get; private set; }
-    public int TotalDuration => (UpDownDuration + HoldingDuration) * 2 * Reps;
-    public float ScreenMultiplier => Camera.main.orthographicSize * 2 * screenHeightAmplitudeRatio / UpDownDuration;
-    public float WindowHeight => ScreenMultiplier * UpDownDuration;
+    public int TotalDuration => (AscendDuration + HoldDuration + DescendDuration + RestDuration) * Reps;
+    public float WindowHeight => Camera.main.orthographicSize * 2 * screenHeightAmplitudeRatio;
 
     private readonly float screenHeightAmplitudeRatio;
 
-    public MovementData(int _upDownDuration, int _holdingDuration, int _reps)
+    public MovementData(int _ascendDuration, int _holdDuration, int _descendDuration, int _restDuration, int _reps)
     {
-        UpDownDuration = _upDownDuration;
-        HoldingDuration = _holdingDuration;
+        AscendDuration = _ascendDuration;
+        HoldDuration = _holdDuration;
+        DescendDuration = _descendDuration;
+        RestDuration = _restDuration;
         Reps = _reps;
         Speed = 1.5f;                       // Horizontal speed of the wave
         screenHeightAmplitudeRatio = 0.5f;  // Percentage of the screen used to display the squared-off wave of the balloons
     }
 
-    public float Evaluate(float _time, bool _zeroCentered = false)
+    public float Evaluate(float _time, bool _zeroCentered = false, bool _scaled = false)
     {
-        // Calculate y of a squared-off wave at time, where
-        //       ___         ___
+        // Calculate progress in [0, 1] of a squared-off wave at time _time, where the wave
+        // is divided into 4 sections: ascend, hold, descend, rest. 0 is associated to rest,
+        // 1 to hold, and the interpolation velocity is determined by the durations of
+        // ascending and descending phases (k is the period).
+        //
+        //       ___         ___        <- 1
         //     /    \      /    \
-        //   /       \___/       \___
+        //   /       \___/       \___   <- 0
         //  ^           ^           ^
         //  0           k           2k
-        //
-        // t1 : upDownDuration
-        // t2 : holdingDuration
-        // k  : period (2*t1 + 2*t2)
-        //
-        // Mathf.PingPong travels along k/2, and the plateaus are clamped at -t1/2 and t1/2,
-        // then the amplitude is scaled according to the screen height (Camera.orthographicSize)
 
-        float pingPongY = Mathf.PingPong(_time + HoldingDuration * 0.5f, UpDownDuration + HoldingDuration);
-        float halfHolding = HoldingDuration * 0.5f;
-        float zeroCenterOffset = _zeroCentered ? UpDownDuration * 0.5f : 0;
-        float y = ScreenMultiplier * (Mathf.Clamp(pingPongY, halfHolding, halfHolding + UpDownDuration) - halfHolding - zeroCenterOffset);
+        int period = AscendDuration + HoldDuration + DescendDuration + RestDuration;
+        float t = Mathf.Repeat(_time, period);
 
-        return y;
+        float progress = 0f;
+        if (t < AscendDuration)
+        {
+            progress = t / AscendDuration;
+        }
+        else if (t < AscendDuration + HoldDuration)
+        {
+            progress = 1f;
+        }
+        else if (t < AscendDuration + HoldDuration + DescendDuration)
+        {
+            progress = 1f - (t - AscendDuration - HoldDuration) / DescendDuration;
+        }
+
+        float max = _scaled ? WindowHeight : 1f;
+        progress *= max;
+        progress -= _zeroCentered ? max * 0.5f : 0;
+
+        return progress;
     }
 }

@@ -1,4 +1,7 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -13,17 +16,19 @@ namespace PathFollowTraining
         }
 
         [SerializeField]
-        private UpDownDurationSelectorUI upDownDurationSelectorUI;
-        [SerializeField]
-        private HoldingDurationSelectorUI holdingDurationSelectorUI;
-        [SerializeField]
-        private RepsSelectorUI repsSelectorUI;
+        private TMP_Dropdown trainingDropdown;
         [SerializeField]
         private Button startButton;
 
         void OnEnable()
         {
             startButton.onClick.AddListener(StartAssessment);
+        }
+
+        public void Initialize(IReadOnlyCollection<PathFollowTrainingSO> _trainings)
+        {
+            trainingDropdown.ClearOptions();
+            trainingDropdown.AddOptions(_trainings.Select(t => t.Name).ToList());
         }
 
         private void StartAssessment()
@@ -34,9 +39,7 @@ namespace PathFollowTraining
             {
                 Data = new
                     (
-                        upDownDurationSelectorUI.Value,
-                        holdingDurationSelectorUI.Value,
-                        repsSelectorUI.Value,
+                        trainingDropdown.value,
                         true,
                         true,
                         true

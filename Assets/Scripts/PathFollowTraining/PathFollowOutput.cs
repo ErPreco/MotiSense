@@ -8,11 +8,13 @@ namespace PathFollowTraining
         public const int START_DELAY = 8;
         public bool IsFinished { get; private set; }
         protected MovementData Movement { get; private set; }
+        protected int TrainingIndex { get; private set; }
         protected float PatientMarkerX { get; private set; }
         protected float MovementOffsetX { get; private set; }
         protected bool HasBegun { get; private set; }
         protected virtual bool IsStartDelayed => false;
         protected virtual bool ZeroCentered => false;
+        protected virtual bool Scaled => false;
         /// <summary>True while the output still has something to do after the movement ended.</summary>
         protected virtual bool HasPendingWork => false;
 
@@ -21,8 +23,9 @@ namespace PathFollowTraining
 
         private int ticksCount;
 
-        public void Start(MovementData _movement, Patient _patient)
+        public void Start(int _trainingIndex, MovementData _movement, Patient _patient)
         {
+            TrainingIndex = _trainingIndex;
             Movement = _movement;
             PatientMarkerX = _patient.MarkerPosition.x;
             MovementOffsetX = PatientMarkerX + Movement.Speed * START_DELAY;
@@ -49,7 +52,7 @@ namespace PathFollowTraining
             {
                 if (tickRate == 0)
                 {
-                    OnTick(localTime, Movement.Evaluate(localTime, ZeroCentered));
+                    OnTick(localTime, Movement.Evaluate(localTime, ZeroCentered, Scaled));
                 }
                 else
                 {
@@ -60,7 +63,7 @@ namespace PathFollowTraining
                     {
                         // Compute the evaluation on an exact tick, not the given time
                         float t = ticksCount * interval;
-                        OnTick(t, Movement.Evaluate(t, ZeroCentered));
+                        OnTick(t, Movement.Evaluate(t, ZeroCentered, Scaled));
                         ticksCount++;
                     }
                 }

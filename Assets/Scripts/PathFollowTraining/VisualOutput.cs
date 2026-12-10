@@ -7,6 +7,7 @@ namespace PathFollowTraining
     public class VisualOutput : PathFollowOutput
     {
         protected override bool ZeroCentered => true;
+        protected override bool Scaled => true;
         protected override bool HasPendingWork => ballonsTransformQueue.Count > 0;
 
         [SerializeField]

@@ -15,6 +15,7 @@ namespace PathFollowTraining
         private PDStopMetroData PDStopMetro;
         [SerializeField]
         private PDPlayAudioData PDPlayAudio;
+        [SerializeField]
         private PDDrumIndexData PDDrumIndex;
 
         protected override void OnStart()
@@ -26,6 +27,7 @@ namespace PathFollowTraining
 
         protected override void OnBegin()
         {
+            PDDrumIndex.Send(TrainingIndex);
             PDPlayAudio.Send(true);
         }
 

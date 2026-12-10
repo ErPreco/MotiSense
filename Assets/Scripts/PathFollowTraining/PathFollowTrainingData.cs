@@ -2,18 +2,14 @@ namespace PathFollowTraining
 {
     public struct PathFollowTrainingData
     {
-        public int UpDownDuration;
-        public int HoldingDuration;
-        public int Reps;
+        public int TrainingIndex;
         public bool PlayVisual;
         public bool PlayHaptic;
         public bool PlayAudio;
 
-        public PathFollowTrainingData(int _upDownDuration, int _holdingDuration, int _reps, bool _playVisual, bool _playHaptic, bool _playAudio)
+        public PathFollowTrainingData(int _trainingIndex, bool _playVisual, bool _playHaptic, bool _playAudio)
         {
-            UpDownDuration = _upDownDuration;
-            HoldingDuration = _holdingDuration;
-            Reps = _reps;
+            TrainingIndex = _trainingIndex;
             PlayVisual = _playVisual;
             PlayHaptic = _playHaptic;
             PlayAudio = _playAudio;

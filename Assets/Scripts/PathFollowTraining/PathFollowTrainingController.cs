@@ -5,6 +5,8 @@ namespace PathFollowTraining
     public class PathFollowTrainingController : ActivableController, IActivityController
     {
         [SerializeField]
+        private PathFollowTrainingSO[] trainingSOArray;
+        [SerializeField]
         private PathFollowTrainingTabUI pathFollowTrainingTabUI;
         [SerializeField]
         private MenuButtonUI menuButtonUI;
@@ -18,6 +20,11 @@ namespace PathFollowTraining
         void OnEnable()
         {
             pathFollowTrainingTabUI.OnPathFollowTrainingStarted += AssessmentUI_OnAssessmentStarted;
+        }
+
+        void Start()
+        {
+            pathFollowTrainingTabUI.Initialize(trainingSOArray);
         }
 
         public void Reset()
@@ -34,7 +41,8 @@ namespace PathFollowTraining
 
             Show();
 
-            MovementData movement = new(_event.Data.UpDownDuration, _event.Data.HoldingDuration, _event.Data.Reps);
+            PathFollowTrainingSO trainingSO = trainingSOArray[_event.Data.TrainingIndex];
+            MovementData movement = new(trainingSO.AscendDuration, trainingSO.HoldDuration, trainingSO.DescendDuration, trainingSO.RestDuration, trainingSO.Reps);
             patient.StartMovement(movement);
             bool isMovementFinished = await pathFollowMovement.StartMovement(_event.Data, movement, patient);
 

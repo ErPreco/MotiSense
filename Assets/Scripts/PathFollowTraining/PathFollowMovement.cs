@@ -26,7 +26,7 @@ namespace PathFollowTraining
 
             foreach (PathFollowOutput output in outputs)
             {
-                output.Start(_movement, _patient);
+                output.Start(_data.TrainingIndex, _movement, _patient);
             }
 
             float t = 0;
