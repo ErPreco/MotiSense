@@ -12,6 +12,7 @@ namespace Assessment
             public int TargetIndex;
         }
         public ReadOnlyCollection<int> TargetAngles => Array.AsReadOnly(targetAngles ?? InitializeTargetsArray());
+        public int TargetsCount => targetsCount;
         public int ActiveTargets { get; private set; }
         public float ProgressPerc { get; private set; }
 
@@ -39,6 +40,7 @@ namespace Assessment
             teensy.OnIMUChanged += Teensy_OnIMUChanged;
         }
 
+        // TODO: ONLY FOR TEST
         void Update()
         {
             if (!test) return;
@@ -100,7 +102,7 @@ namespace Assessment
 
         private void Teensy_OnIMUChanged(object _sender, Teensy.OnIMUChangedEventArgs _event)
         {
-            float IMUJerkThreshold = 0.1f;
+            float IMUJerkThreshold = 0.2f;
 
             // Ignore too large values due to IMU noise
             if (Mathf.Abs(_event.Value - prevIMUValue) >= IMUJerkThreshold) return;

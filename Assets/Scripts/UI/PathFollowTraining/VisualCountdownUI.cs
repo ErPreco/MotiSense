@@ -18,9 +18,15 @@ namespace PathFollowTraining
             StartCoroutine(CountdownCO(_counts));
         }
 
+        public void StopCountdown()
+        {
+            StopAllCoroutines();
+        }
+
         private IEnumerator CountdownCO(int _counts)
         {
             Show();
+
             WaitForSeconds waitForSeconds1 = new(1);
 
             for (int i = _counts; i > 0; i--)

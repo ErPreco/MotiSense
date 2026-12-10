@@ -8,46 +8,36 @@ namespace PathFollowTraining
         protected override bool IsStartDelayed => true;
 
         [SerializeField]
-        private PDToggleMetroData toggleMetroData;
+        private PDMetroCountsData PDMetroCounts;
         [SerializeField]
-        private PDToggleAudioData toggleAudioData;
+        private PDPlayMetroData PDPlayMetro;
         [SerializeField]
-        private PDFrequencyData frequencyData;
-        [SerializeField, Range(0, 300)]
-        private uint minFrequency = 150;
-        [SerializeField, Range(200, 800)]
-        private uint maxFrequency = 500;
-        [SerializeField, Range(0, 100)]
-        private int amp;
+        private PDStopMetroData PDStopMetro;
+        [SerializeField]
+        private PDPlayAudioData PDPlayAudio;
+        private PDDrumIndexData PDDrumIndex;
 
         protected override void OnStart()
         {
-            maxFrequency = (uint)Mathf.Max(minFrequency, maxFrequency);
-
-            toggleMetroData.Send(true);
+            // TODO: send START_DELAY only once at application start (together with on/off application)
+            PDMetroCounts.Send(START_DELAY);
+            PDPlayMetro.Send();
         }
 
         protected override void OnBegin()
         {
-            toggleMetroData.Send(false);
-            toggleAudioData.Send(true);
-        }
-
-        protected override void OnTick(float _, float _value)
-        {
-            uint frequencyDelta = maxFrequency - minFrequency;
-            int frequency = (int)(minFrequency + _value / Movement.WindowHeight * frequencyDelta);
-            frequencyData.Send(frequency);
+            PDPlayAudio.Send(true);
         }
 
         protected override void OnStop()
         {
-            toggleAudioData.Send(false);
+            PDStopMetro.Send();
+            PDPlayAudio.Send(false);
         }
 
         protected override void OnFinish()
         {
-            toggleAudioData.Send(false);
+            PDPlayAudio.Send(false);
         }
     }
 }

@@ -54,6 +54,18 @@
 
 - Path Follow Training
 
+    - `CONFIG`
+
+        - `pft_metro_counts`    (int)
+    
+    - `PLAY`
+
+        - `pft_toggle_metro`    (bool)
+
+        - `pft_play_metro`      (bool)
+
+        - `pft_play`            (bool)
+
     - Toggle metro  (bool)   : turn on/off the metronome before the actual movement start
 
     - Toggle audio  (bool)   : turn on/off the audio for the actual movement

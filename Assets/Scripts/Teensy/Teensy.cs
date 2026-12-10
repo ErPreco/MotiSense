@@ -31,12 +31,20 @@ public partial class Teensy : MonoBehaviour
         port = new SerialPort(portName, 9600)
         {
             // The Teensy’s Serial only counts as connected when the PC asserts the DTR line.
-            // Since Unity does not that by default, with "while (!Serial)" in the sketch setup,
+            // Since Unity does not do that by default, with "while (!Serial)" in the sketch setup,
             // Teensy would wait forever.
             DtrEnable = true,
             ReadTimeout = 100
         };
-        port.Open();
+
+        try
+        {
+            port.Open();
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning("Error while opening serial communication: " + e);
+        }
     }
 
     void Update()

@@ -1644,16 +1644,14 @@ MonoBehaviour:
   hapticOutput:
     tickRate: 50
     teensy: {fileID: 1199387678}
-    minPower: 0.2
-    maxPower: 0.65
+    minPower: 0.3
+    maxPower: 0.7
   auditoryOutput:
     tickRate: 100
-    toggleMetroData: {fileID: 1252001263}
-    toggleAudioData: {fileID: 1252001262}
-    frequencyData: {fileID: 632316792}
-    minFrequency: 150
-    maxFrequency: 500
-    amp: 0
+    PDMetroCounts: {fileID: 632316793}
+    PDPlayMetro: {fileID: 1252001264}
+    PDStopMetro: {fileID: 1252001263}
+    PDPlayAudio: {fileID: 1252001262}
 --- !u!1 &383283690
 GameObject:
   m_ObjectHideFlags: 0
@@ -3393,7 +3391,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 632316791}
-  - component: {fileID: 632316792}
+  - component: {fileID: 632316793}
   m_Layer: 0
   m_Name: Config
   m_TagString: Untagged
@@ -3416,7 +3414,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1879644971}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &632316792
+--- !u!114 &632316793
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3425,9 +3423,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 632316790}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a2243e8637bcc004da50498e8476d1e1, type: 3}
+  m_Script: {fileID: 11500000, guid: d7e80b0d0f273874dbcdf21aaf4faa97, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Frequency
+  m_EditorClassIdentifier: Assembly-CSharp::PathFollowTraining.PDMetroCountsData
 --- !u!1 &644338029
 GameObject:
   m_ObjectHideFlags: 0
@@ -3549,6 +3547,50 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 644338029}
   m_CullTransparentMesh: 1
+--- !u!1 &661708589
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 661708590}
+  - component: {fileID: 661708591}
+  m_Layer: 0
+  m_Name: Drum
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &661708590
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 661708589}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1879644971}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &661708591
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 661708589}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6629ac05a4982a4481b7bd25bedeb2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PathFollowTraining.PDDrumIndexData
 --- !u!1 &666389275
 GameObject:
   m_ObjectHideFlags: 0
@@ -6133,9 +6175,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1252001261}
+  - component: {fileID: 1252001264}
   - component: {fileID: 1252001263}
   - component: {fileID: 1252001262}
-  - component: {fileID: 1252001264}
   m_Layer: 0
   m_Name: Play
   m_TagString: Untagged
@@ -6191,9 +6233,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1252001260}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a449a6bb5f70d774b9439f4ede226608, type: 3}
+  m_Script: {fileID: 11500000, guid: 1c48057fa19b2c5469a591b310059c20, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PDAmplitudeData
+  m_EditorClassIdentifier: Assembly-CSharp::PathFollowTraining.PDPlayMetroData
 --- !u!1 &1269817630
 GameObject:
   m_ObjectHideFlags: 0
@@ -7141,7 +7183,7 @@ Transform:
   m_GameObject: {fileID: 1453789160}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3, y: 0, z: 0}
+  m_LocalPosition: {x: -3, y: -2.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -8738,8 +8780,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1879644971}
-  - component: {fileID: 1879644972}
   - component: {fileID: 1879644973}
+  - component: {fileID: 1879644972}
+  - component: {fileID: 1879644974}
   m_Layer: 0
   m_Name: PathFollowTraining
   m_TagString: Untagged
@@ -8760,8 +8803,9 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1252001261}
   - {fileID: 632316791}
+  - {fileID: 1252001261}
+  - {fileID: 661708590}
   m_Father: {fileID: 87676419}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1879644972
@@ -8780,6 +8824,13 @@ MonoBehaviour:
   m_Address: /PATH_FOLLOW_TRAINING/PLAY
   m_Arguments:
   - m_Object: {fileID: 1252001260}
+    m_Component: {fileID: 1252001264}
+    m_MemberType: 2
+    m_MemberValueType: Boolean
+    m_MemberName: Value
+    m_Output:
+      rid: 2560134910538154069
+  - m_Object: {fileID: 1252001260}
     m_Component: {fileID: 1252001263}
     m_MemberType: 2
     m_MemberValueType: Boolean
@@ -8796,6 +8847,10 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: 2560134910538154069
+      type: {class: ArgumentOutputBool, ns: Unity.Media.Osc.Arguments, asm: Unity.Media.Osc.Components}
+      data:
+        m_SendAsTags: 0
     - rid: 4220249554484199566
       type: {class: ArgumentOutputBool, ns: Unity.Media.Osc.Arguments, asm: Unity.Media.Osc.Components}
       data:
@@ -8820,16 +8875,44 @@ MonoBehaviour:
   m_Address: /PATH_FOLLOW_TRAINING/CONFIG
   m_Arguments:
   - m_Object: {fileID: 632316790}
-    m_Component: {fileID: 632316792}
+    m_Component: {fileID: 632316793}
     m_MemberType: 2
     m_MemberValueType: Int32
     m_MemberName: Value
     m_Output:
-      rid: 4220249554484199568
+      rid: 2560134846911086683
   references:
     version: 2
     RefIds:
-    - rid: 4220249554484199568
+    - rid: 2560134846911086683
+      type: {class: ArgumentOutputInt32, ns: Unity.Media.Osc.Arguments, asm: Unity.Media.Osc.Components}
+      data: 
+--- !u!114 &1879644974
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1879644970}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f3d5eb5de1c0194da44658e69474766, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Media.Osc.Components::Unity.Media.Osc.OscMessageOutput
+  m_Sender: {fileID: 87676420}
+  m_Address: /PATH?FOLLOW?TRAINING/DRUM
+  m_Arguments:
+  - m_Object: {fileID: 661708589}
+    m_Component: {fileID: 661708591}
+    m_MemberType: 2
+    m_MemberValueType: Int32
+    m_MemberName: Value
+    m_Output:
+      rid: 2560134996256358486
+  references:
+    version: 2
+    RefIds:
+    - rid: 2560134996256358486
       type: {class: ArgumentOutputInt32, ns: Unity.Media.Osc.Arguments, asm: Unity.Media.Osc.Components}
       data: 
 --- !u!1 &1927954338

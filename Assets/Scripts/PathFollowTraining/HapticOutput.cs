@@ -14,7 +14,6 @@ namespace PathFollowTraining
         [SerializeField, Range(0, 1)]
         private float maxPower = 0.8f;
 
-        private bool isBegan;
         private float metroTime;
         private ERMActuator zeroERMActuator;
         private ERMActuator pulseERMActuator;
@@ -23,17 +22,11 @@ namespace PathFollowTraining
         {
             zeroERMActuator = new(0, 0, 1);
             pulseERMActuator = new(maxPower, 0, 1);
-            isBegan = false;
-        }
-
-        protected override void OnBegin()
-        {
-            isBegan = true;
         }
 
         protected override void OnUpdate()
         {
-            if (isBegan) return;
+            if (HasBegun) return;
 
             float pulseDuration = 0.1f;
             if (metroTime <= -pulseDuration)

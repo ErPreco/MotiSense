@@ -47,6 +47,7 @@ namespace PathFollowTraining
 
         protected override void OnStop()
         {
+            visualCountdownUI.StopCountdown();
             visualCountdownUI.Hide();
 
             foreach (Transform balloonTransform in ballonsTransformQueue)

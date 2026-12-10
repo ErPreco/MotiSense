@@ -10,6 +10,7 @@ namespace PathFollowTraining
         protected MovementData Movement { get; private set; }
         protected float PatientMarkerX { get; private set; }
         protected float MovementOffsetX { get; private set; }
+        protected bool HasBegun { get; private set; }
         protected virtual bool IsStartDelayed => false;
         protected virtual bool ZeroCentered => false;
         /// <summary>True while the output still has something to do after the movement ended.</summary>
@@ -18,7 +19,6 @@ namespace PathFollowTraining
         [SerializeField, Tooltip("Ticks per second, 0 means every frame.")]
         private uint tickRate;
 
-        private bool hasBegun;
         private int ticksCount;
 
         public void Start(MovementData _movement, Patient _patient)
@@ -27,7 +27,7 @@ namespace PathFollowTraining
             PatientMarkerX = _patient.MarkerPosition.x;
             MovementOffsetX = PatientMarkerX + Movement.Speed * START_DELAY;
             IsFinished = false;
-            hasBegun = false;
+            HasBegun = false;
             ticksCount = 0;
 
             OnStart();
@@ -35,15 +35,15 @@ namespace PathFollowTraining
 
         public void Update(float _time)
         {
-            OnUpdate();
-
             float localTime = _time - (IsStartDelayed ? START_DELAY : 0);
 
-            if (!hasBegun && localTime >= 0f)
+            if (!HasBegun && localTime >= 0f)
             {
-                hasBegun = true;
+                HasBegun = true;
                 OnBegin();
             }
+
+            OnUpdate();
 
             if (localTime >= 0f && localTime <= Movement.TotalDuration + 0.1f)
             {

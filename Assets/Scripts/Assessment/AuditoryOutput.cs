@@ -8,7 +8,7 @@ namespace Assessment
         [SerializeField]
         private PDToggleAudioData PDPlayBells;
         [SerializeField]
-        private PDBellIndex PDBellIndex;
+        private PDBellIndexData PDBellIndex;
 
         protected override void OnStart()
         {
