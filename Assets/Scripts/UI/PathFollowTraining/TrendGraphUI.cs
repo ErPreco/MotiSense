@@ -3,8 +3,11 @@ using UnityEngine;
 
 namespace PathFollowTraining
 {
+    [RequireComponent(typeof(RectTransform))]
     public class TrendGraphUI : MonoBehaviour
     {
+        private const int PIXELS_PER_TIME_UNIT = 100;
+
         [SerializeField]
         private RectTransform content;
         [SerializeField]
@@ -12,29 +15,34 @@ namespace PathFollowTraining
         [SerializeField]
         private LineRendererUI patientLine;
 
+        private RectTransform rectTransform;
         private MovementData movement;
+
+        void Start()
+        {
+            rectTransform = GetComponent<RectTransform>();
+        }
 
         public void DrawGraph(MovementData _movement, IReadOnlyList<float> _patientTrack)
         {
             movement = _movement;
 
+            content.sizeDelta = new(content.sizeDelta.x, _movement.TotalDuration * PIXELS_PER_TIME_UNIT);
+
             DrawGroundTruth();
             DrawPatientTrack(_patientTrack);
-
-            content.sizeDelta = new(100, content.sizeDelta.y);
-            content.sizeDelta = new((_movement.TotalDuration + 1) * 100, content.sizeDelta.y);
         }
 
         private void DrawGroundTruth()
         {
             int samplesCount = movement.TotalDuration + 1;
             Vector2[] samples = new Vector2[samplesCount];
-            float yRatio = (content.sizeDelta.y - groundTruthLine.Thickness * 2) / movement.WindowHeight;
+            float yRatio = (rectTransform.sizeDelta.x - groundTruthLine.Thickness * 2) / movement.WindowHeight;
 
             for (int t = 0; t < samplesCount; t++)
             {
                 float y = groundTruthLine.Thickness + movement.Evaluate(t, _scaled: true) * yRatio;
-                float x = t * 100;
+                float x = t * PIXELS_PER_TIME_UNIT;
                 samples[t] = new(x, y);
             }
 
@@ -45,12 +53,12 @@ namespace PathFollowTraining
         {
             int samplesCount = _patientTrack.Count;
             Vector2[] samples = new Vector2[samplesCount];
-            float yRatio = (content.sizeDelta.y - groundTruthLine.Thickness * 2) / movement.WindowHeight;
+            float yRatio = (rectTransform.sizeDelta.x - patientLine.Thickness * 2) / movement.WindowHeight;
 
             for (int t = 0; t < samplesCount; t++)
             {
-                float y = groundTruthLine.Thickness + _patientTrack[t] * yRatio;
-                float x = t * 100 * Time.fixedDeltaTime;
+                float y = patientLine.Thickness + _patientTrack[t] * yRatio;
+                float x = t * PIXELS_PER_TIME_UNIT * Time.fixedDeltaTime;
                 samples[t] = new(x, y);
             }
 
