@@ -8,8 +8,6 @@ namespace PathFollowTraining
         protected override bool IsStartDelayed => true;
 
         [SerializeField]
-        private PDMetroCountsData PDMetroCounts;
-        [SerializeField]
         private PDPlayMetroData PDPlayMetro;
         [SerializeField]
         private PDStopMetroData PDStopMetro;
@@ -20,8 +18,6 @@ namespace PathFollowTraining
 
         protected override void OnStart()
         {
-            // TODO: send START_DELAY only once at application start (together with on/off application)
-            PDMetroCounts.Send(START_DELAY);
             PDPlayMetro.Send();
         }
 

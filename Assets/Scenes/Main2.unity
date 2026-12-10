@@ -482,6 +482,7 @@ GameObject:
   m_Component:
   - component: {fileID: 87676419}
   - component: {fileID: 87676420}
+  - component: {fileID: 87676421}
   m_Layer: 0
   m_Name: PureData
   m_TagString: Untagged
@@ -502,6 +503,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 241182663}
   - {fileID: 1603606624}
   - {fileID: 1879644971}
   m_Father: {fileID: 0}
@@ -523,6 +525,20 @@ MonoBehaviour:
   m_Port: 8000
   m_StreamType: 1
   m_AutoBundleMessages: 0
+--- !u!114 &87676421
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 87676418}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de4784a0aaacdb54c8b39f6a761e8993, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PureDataConfig
+  PDEnable: {fileID: 731236622}
+  PDMetroCounts: {fileID: 1375984953}
 --- !u!1 &111686351
 GameObject:
   m_ObjectHideFlags: 0
@@ -1083,6 +1099,78 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 239853196}
   m_CullTransparentMesh: 1
+--- !u!1 &241182662
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 241182663}
+  - component: {fileID: 241182664}
+  m_Layer: 0
+  m_Name: Config
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &241182663
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 241182662}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 731236621}
+  m_Father: {fileID: 87676419}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &241182664
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 241182662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f3d5eb5de1c0194da44658e69474766, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Media.Osc.Components::Unity.Media.Osc.OscMessageOutput
+  m_Sender: {fileID: 87676420}
+  m_Address: /CONFIG
+  m_Arguments:
+  - m_Object: {fileID: 731236620}
+    m_Component: {fileID: 731236622}
+    m_MemberType: 2
+    m_MemberValueType: Boolean
+    m_MemberName: Value
+    m_Output:
+      rid: 2560135006506713166
+  - m_Object: {fileID: 1375984951}
+    m_Component: {fileID: 1375984953}
+    m_MemberType: 2
+    m_MemberValueType: Int32
+    m_MemberName: Value
+    m_Output:
+      rid: 2560135006506713167
+  references:
+    version: 2
+    RefIds:
+    - rid: 2560135006506713166
+      type: {class: ArgumentOutputBool, ns: Unity.Media.Osc.Arguments, asm: Unity.Media.Osc.Components}
+      data:
+        m_SendAsTags: 0
+    - rid: 2560135006506713167
+      type: {class: ArgumentOutputInt32, ns: Unity.Media.Osc.Arguments, asm: Unity.Media.Osc.Components}
+      data: 
 --- !u!1 &254438976
 GameObject:
   m_ObjectHideFlags: 0
@@ -1203,10 +1291,9 @@ MonoBehaviour:
     tickRate: 50
     teensy: {fileID: 1199387678}
     minPower: 0.3
-    maxPower: 0.7
+    maxPower: 0.8
   auditoryOutput:
     tickRate: 100
-    PDMetroCounts: {fileID: 632316793}
     PDPlayMetro: {fileID: 1252001264}
     PDStopMetro: {fileID: 1252001263}
     PDPlayAudio: {fileID: 1252001262}
@@ -2851,50 +2938,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &632316790
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 632316791}
-  - component: {fileID: 632316793}
-  m_Layer: 0
-  m_Name: Config
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &632316791
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 632316790}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1879644971}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &632316793
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 632316790}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d7e80b0d0f273874dbcdf21aaf4faa97, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PathFollowTraining.PDMetroCountsData
 --- !u!1 &644338029
 GameObject:
   m_ObjectHideFlags: 0
@@ -3334,6 +3377,50 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 717574055}
   m_CullTransparentMesh: 1
+--- !u!1 &731236620
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 731236621}
+  - component: {fileID: 731236622}
+  m_Layer: 0
+  m_Name: Enable
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &731236621
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 731236620}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 241182663}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &731236622
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 731236620}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09c444cf709c0d9478198dd6eae49618, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PDEnableData
 --- !u!1 &745016228
 GameObject:
   m_ObjectHideFlags: 0
@@ -5704,6 +5791,50 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1367002762}
   m_CullTransparentMesh: 1
+--- !u!1 &1375984951
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1375984952}
+  - component: {fileID: 1375984953}
+  m_Layer: 0
+  m_Name: Config
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1375984952
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1375984951}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1879644971}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1375984953
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1375984951}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7e80b0d0f273874dbcdf21aaf4faa97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PathFollowTraining.PDMetroCountsData
 --- !u!1 &1389513573
 GameObject:
   m_ObjectHideFlags: 0
@@ -7639,7 +7770,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1879644971}
-  - component: {fileID: 1879644973}
   - component: {fileID: 1879644972}
   - component: {fileID: 1879644974}
   m_Layer: 0
@@ -7662,7 +7792,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 632316791}
+  - {fileID: 1375984952}
   - {fileID: 1252001261}
   - {fileID: 661708590}
   m_Father: {fileID: 87676419}
@@ -7718,34 +7848,6 @@ MonoBehaviour:
       type: {class: ArgumentOutputBool, ns: Unity.Media.Osc.Arguments, asm: Unity.Media.Osc.Components}
       data:
         m_SendAsTags: 0
---- !u!114 &1879644973
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1879644970}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f3d5eb5de1c0194da44658e69474766, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Media.Osc.Components::Unity.Media.Osc.OscMessageOutput
-  m_Sender: {fileID: 87676420}
-  m_Address: /PATH_FOLLOW_TRAINING/CONFIG
-  m_Arguments:
-  - m_Object: {fileID: 632316790}
-    m_Component: {fileID: 632316793}
-    m_MemberType: 2
-    m_MemberValueType: Int32
-    m_MemberName: Value
-    m_Output:
-      rid: 2560134846911086683
-  references:
-    version: 2
-    RefIds:
-    - rid: 2560134846911086683
-      type: {class: ArgumentOutputInt32, ns: Unity.Media.Osc.Arguments, asm: Unity.Media.Osc.Components}
-      data: 
 --- !u!114 &1879644974
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -33,7 +33,7 @@ namespace PathFollowTraining
 
             for (int t = 0; t < samplesCount; t++)
             {
-                float y = groundTruthLine.Thickness + movement.Evaluate(t) * yRatio;
+                float y = groundTruthLine.Thickness + movement.Evaluate(t, _scaled: true) * yRatio;
                 float x = t * 100;
                 samples[t] = new(x, y);
             }

@@ -69,6 +69,12 @@ public partial class Teensy : MonoBehaviour
 
     public void Send(ISerializer _serializer)
     {
+        if (port == null || !port.IsOpen)
+        {
+            Debug.LogWarning("Error while sending a serial message: port not initialized or not open");
+            return;
+        }
+
         port.WriteLine(_serializer.Serialize());
     }
 
