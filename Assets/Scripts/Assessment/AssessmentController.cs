@@ -7,6 +7,8 @@ namespace Assessment
         [SerializeField]
         private AssessmentTabUI assessmentTabUI;
         [SerializeField]
+        private ScenographyUI scenographyUI;
+        [SerializeField]
         private MenuButtonUI menuButtonUI;
         [SerializeField]
         private Patient patient;
@@ -15,7 +17,7 @@ namespace Assessment
 
         void OnEnable()
         {
-            assessmentTabUI.OnAssessmentStarted += AssessmentUI_OnAssessmentStarted;
+            assessmentTabUI.OnAssessmentStarted += AssessmentTabUI_OnAssessmentStarted;
         }
 
         public void Reset()
@@ -23,13 +25,15 @@ namespace Assessment
             assessmentMovement.StopMovement();
 
             Hide();
+            scenographyUI.Hide();
         }
 
-        private void AssessmentUI_OnAssessmentStarted(object _sender, AssessmentTabUI.OnAssessmentStartedEventArgs _event)
+        private void AssessmentTabUI_OnAssessmentStarted(object _sender, AssessmentTabUI.OnAssessmentStartedEventArgs _event)
         {
             menuButtonUI.SetActiveController(this);
 
             Show();
+            scenographyUI.Show();
 
             patient.StartMovement(_event.Data);
             assessmentMovement.StartMovement();
@@ -37,7 +41,7 @@ namespace Assessment
 
         void OnDisable()
         {
-            assessmentTabUI.OnAssessmentStarted -= AssessmentUI_OnAssessmentStarted;
+            assessmentTabUI.OnAssessmentStarted -= AssessmentTabUI_OnAssessmentStarted;
         }
     }
 }

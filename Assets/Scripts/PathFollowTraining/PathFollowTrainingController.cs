@@ -9,6 +9,8 @@ namespace PathFollowTraining
         [SerializeField]
         private PathFollowTrainingTabUI pathFollowTrainingTabUI;
         [SerializeField]
+        private ScenographyUI scenographyUI;
+        [SerializeField]
         private MenuButtonUI menuButtonUI;
         [SerializeField]
         private Patient patient;
@@ -19,7 +21,7 @@ namespace PathFollowTraining
 
         void OnEnable()
         {
-            pathFollowTrainingTabUI.OnPathFollowTrainingStarted += AssessmentUI_OnAssessmentStarted;
+            pathFollowTrainingTabUI.OnPathFollowTrainingStarted += PathFollowTrainingTabUI_OnPathFollowTrainingStarted;
         }
 
         void Start()
@@ -30,16 +32,18 @@ namespace PathFollowTraining
         public void Reset()
         {
             pathFollowMovement.StopMovement();
+            scenographyUI.Hide();
             reviewUI.Hide();
 
             Hide();
         }
 
-        private async void AssessmentUI_OnAssessmentStarted(object _sender, PathFollowTrainingTabUI.OnPathFollowTrainingStartedEventArgs _event)
+        private async void PathFollowTrainingTabUI_OnPathFollowTrainingStarted(object _sender, PathFollowTrainingTabUI.OnPathFollowTrainingStartedEventArgs _event)
         {
             menuButtonUI.SetActiveController(this);
 
             Show();
+            scenographyUI.Show();
 
             PathFollowTrainingSO trainingSO = trainingSOArray[_event.Data.TrainingIndex];
             MovementData movement = new(trainingSO.AscendDuration, trainingSO.HoldDuration, trainingSO.DescendDuration, trainingSO.RestDuration, trainingSO.Reps);
@@ -55,7 +59,7 @@ namespace PathFollowTraining
 
         void OnDisable()
         {
-            pathFollowTrainingTabUI.OnPathFollowTrainingStarted -= AssessmentUI_OnAssessmentStarted;
+            pathFollowTrainingTabUI.OnPathFollowTrainingStarted -= PathFollowTrainingTabUI_OnPathFollowTrainingStarted;
         }
     }
 }
